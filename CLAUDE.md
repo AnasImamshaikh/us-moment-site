@@ -395,7 +395,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231za`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231zb`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
@@ -539,3 +539,7 @@ before moving to Section 2 (Services / switchboard) and onward.
   About page and their photos are deleted. 20 crew members now, 10 in each row.
 - ✅ **Title font before the page shows (Dec 31 2026).** Home keeps the loading screen until Fraunces has arrived, 3.5s at most (intro block in
   base.js), because the big phone title re-wrapped from five rows to four in view on slow connections.
+- ✅ **Services top = option B (Dec 31 2026, Anas picked it from four).** One title only: "Our many superpowers." is the h1 on a dark strip
+  (`.sv-top`), with "Hover over a service..." on its right (under it on phones). Gone: "What we do", "Everything your brand needs. Nothing lost in
+  translation." and "From the first brainstorm to the final upload...". From 1001px up the eight rows share the screen height (end of
+  services.css), so the whole list shows without scrolling.

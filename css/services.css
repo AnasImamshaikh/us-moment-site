@@ -1,9 +1,12 @@
 /* ===== Services page ===== */
-.sv-hero{padding-top:7.5rem;padding-bottom:1.4rem}
-.sv-sw{padding-top:clamp(2rem,1.6rem + 1.5vw,3rem);padding-bottom:clamp(2rem,1.6rem + 1.5vw,3rem)}
+/* Top (option B, Anas picked it Dec 31 2026): one title on the dark strip, the hover line on the right, the list right below */
+.sv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem;padding:6.6rem var(--gutter) 1.5rem}
+.sv-top .sw-title{margin:0;color:var(--paper);font-size:clamp(2.1rem,1.5rem + 2.4vw,3.6rem);line-height:1;white-space:nowrap}
+.sv-top .sw-title em{color:var(--flash)}
+.sv-top .sw-note{margin:0 0 .35rem;color:var(--paper-a70);text-align:right}.sv-top .sw-note span span{display:inline-block}
+#services.sv-sw{padding-block:1.5rem 2rem}
+@media (min-width:761px) and (max-width:900px){.sv-top{column-gap:1.2rem}.sv-top .sw-title{font-size:4.7vw}}
 .sv-sw .container{max-width:none}
-.sv-sw .sw-head{max-width:none;margin-bottom:clamp(1.4rem,1rem + 1.5vw,2.4rem)}
-.sv-sw .sw-title{font-size:clamp(2.4rem,1.6rem + 3vw,4.4rem)}
 /* list rows: arrow slides in on hover */
 .sv-arrow{margin-left:auto;font-size:1.4rem;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .35s var(--ease-out);color:var(--flash)}
 .sw-item:hover .sv-arrow,.sw-item.active .sv-arrow{opacity:1;transform:none}
@@ -147,13 +150,6 @@
 @media (prefers-reduced-motion:reduce){.gj-phone *,.gj-more,.gj-more li,.gj-sh h3{transition:none!important;animation:none!important}}
 
 .sv-flow .services-head{margin-bottom:clamp(1.4rem,1rem + 1.5vw,2.4rem)}.sv-flow{padding-top:clamp(2.2rem,1.6rem + 2vw,3.4rem);padding-bottom:clamp(2.2rem,1.6rem + 2vw,3.4rem)}.sv-flow .wk-note{max-width:34ch;margin:0}.sv-flow .services-head h2{max-width:none}
-.sv-hero h1{font-size:clamp(1.9rem,1.3rem + 2.6vw,3.6rem);line-height:1.1;max-width:none}.sv-hero h1 .line,.sv-hero h1 .word{line-height:1.1}
-/* hero: headline left, line right, so the top isn't half empty */
-.sv-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem);align-items:end;max-width:none}
-.sv-hero .eyebrow{grid-column:1/-1}
-.sv-hero h1{margin-bottom:0}
-.sv-hero p{margin:0 0 .4rem;max-width:40ch}
-@media (max-width:860px){.sv-hero{grid-template-columns:1fr}.sv-hero p{margin-top:1rem}}
 /* list + panel icons (replace the [01] numbers and the arrow) */
 .sv-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);background:var(--paper);transition:background .3s var(--ease-out),color .3s,border-color .3s,transform .5s cubic-bezier(.34,1.56,.64,1)}
 .sv-ico svg{width:22px;height:22px}
@@ -164,8 +160,28 @@
 .sv-pico svg{width:26px;height:26px}
 @media (max-width:1000px){.sv-ico{width:38px;height:38px}.sv-ico svg{width:19px;height:19px}.sw-item:hover .sv-ico,.sw-item.active .sv-ico{transform:none}.sw-item.open .sv-ico{background:var(--flash);border-color:var(--flash)}}
 @media (prefers-reduced-motion:reduce){.sw-item.active .sv-ico svg{animation:none}}
-/* Dec 2026 (client): the supporting line sits directly under the headline; closing aside under the process */
-.sv-hero{grid-template-columns:1fr}
-.sv-hero p{margin:1rem 0 .4rem;max-width:56ch}
+/* Dec 2026 (client): closing aside under the process */
 .flow-twist{margin:clamp(1.2rem,.9rem + 1vw,1.8rem) 0 0;font-family:var(--f-display);font-style:italic;font-size:clamp(1.05rem,.95rem + .4vw,1.35rem);color:var(--flash);text-align:center}
-.sv-hero h1{text-wrap:balance}
+/* Laptops and desktops: the eight rows share the height that is left, so the whole list shows without scrolling */
+@media (min-width:1001px){
+  .sv-board .sw-item{height:clamp(52px,calc((100svh - 15.6rem)/8),104px);padding-top:0;padding-bottom:0;align-items:center}
+  .sv-board .sw-item .sw-name{font-size:clamp(1.25rem,min(2.4vw,3.6svh),2.1rem)}
+  .sv-art{height:clamp(130px,28svh,280px)}
+  .sv-panel{top:5.5rem}.sv-panel .sw-panel-body{padding:clamp(1.1rem,2.6svh,2rem) 2rem}
+}
+/* short laptop screens: icon beside the name, so the card fits as well */
+@media (min-width:1001px) and (max-height:800px){
+  .sv-art{height:clamp(110px,22svh,180px)}
+  .sv-panel .sw-panel-body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:1rem;padding:1.1rem 1.6rem}
+  .sv-panel .sw-panel-body>*{grid-column:1/-1}.sv-panel .sv-pico{grid-column:1;margin:0}.sv-panel .sw-panel-name{grid-column:2;margin:0}
+  .sv-panel .sw-panel-desc{margin-top:.8rem}.sv-panel .sw-panel-tag{margin-top:.9rem;padding-top:.7rem}.sv-panel .sv-panel-cta{justify-self:start;margin-top:.8rem}
+}
+@media (min-width:1001px) and (max-height:720px){
+  .sv-top{padding-top:5.7rem;padding-bottom:1.1rem}#services.sv-sw{padding-block:1rem}
+  .sv-board .sw-item{height:clamp(50px,calc((100svh - 12.4rem)/8),104px)}
+}
+@media (max-width:760px){
+  .sv-top{flex-direction:column;align-items:flex-start;padding:6.2rem var(--gutter) 1.3rem}
+  .sv-top .sw-title{white-space:normal}.sv-top .sw-note{margin:0;text-align:left}
+  #services.sv-sw{padding-block:1.1rem 1.8rem}
+}
