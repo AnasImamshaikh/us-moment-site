@@ -395,7 +395,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231w`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231x`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
@@ -525,3 +525,5 @@ before moving to Section 2 (Services / switchboard) and onward.
   (photo sliced in two, "Smooth cut."), Avilika (3x3 puzzle that solves itself), Aesha (wheel rolls past, "Wheel-y busy."), Namra (dumbbell,
   "One more rep. One more client call."), Deepakshi (clock, "Clocked it."). Data in `EGG`, effects in `crewFx()` in about.js, styles at the end of
   about.css. Adding another one: add it to `EGG` with an `id` and `label`, raise `TOTAL`, and update the "10 secrets" line in about.html.
+- ✅ **Crew rows can be swiped (Dec 31 2026, Anas).** Touch screens only: a swipe moves the row's CSS animation in time (about.js, after
+  `eggs(rows)`), glides to a stop, waits 2.5s, then the slow drift carries on. Taps still open the easter eggs, up and down still scrolls the page.

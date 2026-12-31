@@ -151,6 +151,25 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
     var row2=m.closest(".ab-row");if(row2){row2.classList.add("hold");clearTimeout(row2._h);row2._h=setTimeout(function(){row2.classList.remove("hold")},4600)}
   })})}
   eggs(rows);
+  /* phones and tablets: swipe a row to go through the crew. It follows the finger, glides to a stop, waits, then drifts on by itself.
+     The drift is a CSS animation, so a swipe simply moves that animation back or forward in time, which also makes it endless both ways */
+  if(!reduced)$$(".ab-row",rows).forEach(function(row){
+    var inner=row.firstElementChild,dir=row.classList.contains("rev")?1:-1,id=null,x0=0,x=0,t=0,v=0,drag=false,eat=false,raf=0,idle;
+    function shift(dx){var a=inner.getAnimations&&inner.getAnimations()[0];if(!a)return;var D=a.effect.getComputedTiming().duration;a.currentTime=(((a.currentTime+dir*dx/(inner.offsetWidth/2)*D)%D)+D)%D}
+    function rest(){raf=0;clearTimeout(idle);idle=setTimeout(function(){row.classList.remove("swipe")},2500)}
+    function glide(){var p=performance.now();v=Math.max(-3,Math.min(3,v));raf=requestAnimationFrame(function step(n){var dt=Math.min(40,Math.max(0,n-p));p=n;shift(v*dt);v*=Math.exp(-dt/325);if(Math.abs(v)>.02)raf=requestAnimationFrame(step);else rest()})}
+    row.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!e.isPrimary)return;
+      eat=!!raf;cancelAnimationFrame(raf);raf=0;clearTimeout(idle);id=e.pointerId;x0=x=e.clientX;t=e.timeStamp;v=0;drag=false;row.classList.add("swipe")});
+    row.addEventListener("pointermove",function(e){if(e.pointerId!==id)return;
+      if(!drag){if(Math.abs(e.clientX-x0)<8)return;drag=true;x=e.clientX;t=e.timeStamp;$$(".mc.sel").forEach(function(m){m.classList.remove("sel")});$$(".ab-row.hold").forEach(function(r){r.classList.remove("hold")});clearName();return}
+      var dx=e.clientX-x,dt=Math.max(1,e.timeStamp-t);shift(dx);v=.7*dx/dt+.3*v;x=e.clientX;t=e.timeStamp});
+    function up(e){if(e.pointerId!==id)return;id=null;
+      if(!drag){if(eat)rest();else row.classList.remove("swipe");return}
+      eat=true;if(e.type==="pointercancel"||e.timeStamp-t>90)v=0;glide()}
+    row.addEventListener("pointerup",up);row.addEventListener("pointercancel",up);
+    // a swipe, or a touch that only stops the glide, is not a tap on a card
+    row.addEventListener("click",function(e){if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
+  });
   // phones: tapping away clears the selection
   document.addEventListener("click",function(e){if(!e.target.closest(".mc")){$$(".mc.sel").forEach(function(x){x.classList.remove("sel")});$$(".ab-row.hold").forEach(function(r){r.classList.remove("hold")});clearName()}});
   if(G&&ST&&!reduced)G.fromTo(".ab-row",{opacity:0,x:function(i){return i?-80:80}},{opacity:1,x:0,duration:1.2,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:rows,start:"top 85%"}});
