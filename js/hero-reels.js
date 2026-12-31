@@ -1,8 +1,8 @@
 /* Home hero phone, "Reels" (Nov 18 2026): a phone in the hero playing our top 15 reels like the Instagram Reels feed.
-   Swipe / drag up or down (or the arrows beside it on desktop, or the arrow keys when it has focus). Autoplays and moves on
-   to the next reel when one ends. Tap = sound on/off, double-tap = like (heart burst), press and hold = pause.
+   Mouse: drag up or down, or the arrows beside it. Touch: swipe left or right, because swiping up and down must scroll the page.
+   The arrow keys work when it has focus. Autoplays and moves on to the next reel when one ends. Tap = sound on/off, double-tap = like (heart burst), press and hold = pause.
    Only 3 slides exist (previous / current / next) and they rotate, so the feed loops forever and only 3 videos load.
-   Mounts itself into .hero-phone, right before the headline.
+   Mounts itself into .hero-phone (index.html): right of the headline from 1200px up, below the button on smaller screens.
    Clips: assets/hero-reels/<id>.mp4 (576x1024, 8s, with sound, cut from _media/reels). The 5 reels with no original on
    disk fall back to assets/work-reels/<id>.mp4 (480x854, 6s, silent) until better files arrive. */
 (function(){
@@ -35,7 +35,8 @@
     off:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></svg>',
     on:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
     up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',
-    down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
+    down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+    left:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'
   };
   var css=`
 .hr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,18px);pointer-events:none;perspective:1400px;container-type:size}
@@ -44,7 +45,7 @@
 .hr-phone{--ph:min(100cqh,620px);position:relative;flex:none;height:var(--ph);aspect-ratio:9/19.3;border-radius:calc(var(--ph) * .075);padding:calc(var(--ph) * .016);background:#05082c;box-shadow:0 0 0 1.5px #f3f1e826,0 50px 90px -30px #000,0 0 90px -20px #3245f580;pointer-events:auto;container-type:size;transform:rotateY(var(--ty,0deg)) rotateX(var(--tx,0deg));transform-style:preserve-3d;animation:hrIn 1.1s cubic-bezier(.22,1,.36,1) both;outline:none}
 .hr-phone:focus-visible{box-shadow:0 0 0 3px #d7ff3d,0 50px 90px -30px #000}
 @keyframes hrIn{from{opacity:0;transform:translateY(60px) rotate(-5deg) scale(.94)}}
-.hr-screen{position:relative;height:100%;border-radius:6.4cqh;overflow:hidden;background:#000;color:#fff;font:500 2.05cqh/1.35 Inter,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.hr-screen{position:relative;height:100%;border-radius:6.4cqh;overflow:hidden;background:#000;color:#fff;font:500 2.05cqh/1.35 Inter,system-ui,sans-serif;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 .hr-screen:active{cursor:grabbing}
 .hr-track{position:absolute;inset:0}
 .hr-slide{position:absolute;inset:0;will-change:transform;background:#000}
@@ -95,6 +96,8 @@
 .hr-hint.on{opacity:1}
 .hr-hint svg{width:3cqh;height:3cqh;fill:none;stroke:#d7ff3d;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:hrBob 1.1s ease-in-out infinite}
 @keyframes hrBob{50%{transform:translateY(-.9cqh)}}
+.hr-hint.x svg{animation-name:hrBobX}
+@keyframes hrBobX{50%{transform:translateX(-.9cqh)}}
 .hr-nav{display:flex;flex-direction:column;gap:10px;pointer-events:auto}
 .hr-nav button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #f3f1e833;background:#f3f1e814;color:#f3f1e8;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
 .hr-nav button:hover{background:#d7ff3d;color:#131a5e;transform:scale(1.08)}
@@ -105,9 +108,9 @@
 @media (prefers-reduced-motion:reduce){.hr-phone,.hr-disc,.hr-mq i,.hr-hint svg{animation:none}}`;
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
-  var root,phone,screen,slots,prog,snd,flash,hint,box,cur=0,on=false,inView=true,muted=true,liked={},hold=false,drag=null,busy=false,touched=false,lastT=0,stall=0,holdT,tapT,lastTap=0,tx=0,ty=0,mx=0,my=0;
+  var root,phone,screen,slots,prog,snd,flash,hint,box,cur=0,on=false,inView=true,muted=true,liked={},hold=false,drag=null,busy=false,touched=false,lastT=0,stall=0,holdT,tapT,lastTap=0,tx=0,ty=0,mx=0,my=0,side=window.matchMedia("(hover:none)").matches;  // side = reels move sideways (touch)
   function src(r){return(r[3]?"assets/hero-reels/":"assets/work-reels/")+r[0]}
-  function H(){return screen.clientHeight||1}
+  function H(){return(side?screen.clientWidth:screen.clientHeight)||1}
   function mkSlot(){
     var el=document.createElement("div");el.className="hr-slide";
     el.innerHTML='<video muted playsinline preload="auto"></video><div class="hr-ui"><div class="hr-side">'+
@@ -124,7 +127,7 @@
   }
   function fill(s,i){i=(i+N)%N;s.i=i;var r=REELS[i];s.v.poster=src(r)+".jpg";s.v.src=src(r)+".mp4";s.v.muted=true;
     s.cap.innerHTML='<b>'+r[1]+'</b> <span>· '+r[2]+'</span>';s.like.classList.toggle("on",!!liked[i])}
-  function place(off,ms){var h=H();slots.forEach(function(s,k){s.el.style.transition=ms?"transform "+ms+"ms cubic-bezier(.22,1,.36,1)":"none";s.el.style.transform="translate3d(0,"+((k-1)*h+off)+"px,0)"})}
+  function place(off,ms){var h=H();slots.forEach(function(s,k){s.el.style.transition=ms?"transform "+ms+"ms cubic-bezier(.22,1,.36,1)":"none";var d=(k-1)*h+off;s.el.style.transform=side?"translate3d("+d+"px,0,0)":"translate3d(0,"+d+"px,0)"})}
   function playCur(){
     slots.forEach(function(s,k){if(k!==1){s.v.pause();s.v.muted=true}});
     var v=slots[1].v;v.muted=muted;stall=performance.now();
@@ -157,7 +160,7 @@
     root=document.createElement("div");root.className="hr";root.hidden=true;
     root.innerHTML='<div class="hr-phone" tabindex="0" role="region" aria-roledescription="reels" aria-label="Us Moment reels. Swipe or use the arrow keys."><div class="hr-screen"><div class="hr-track"></div>'+
       '<div class="hr-top"><b>Reels</b>'+I.cam+'</div><span class="hr-island"></span><button type="button" class="hr-snd"></button>'+
-      '<i class="hr-prog"><i></i></i><div class="hr-flash"></div><div class="hr-hint">'+I.up+'Swipe up</div></div></div>'+
+      '<i class="hr-prog"><i></i></i><div class="hr-flash"></div><div class="hr-hint'+(side?' x">'+I.left+'Swipe left':'">'+I.up+'Swipe up')+'</div></div></div>'+
       '<div class="hr-nav"><button type="button" class="hr-up" aria-label="Previous reel">'+I.up+'</button><button type="button" class="hr-down" aria-label="Next reel">'+I.down+'</button></div>';
     box.appendChild(root);
     phone=root.querySelector(".hr-phone");screen=root.querySelector(".hr-screen");prog=root.querySelector(".hr-prog i");snd=root.querySelector(".hr-snd");flash=root.querySelector(".hr-flash");hint=root.querySelector(".hr-hint");
@@ -166,23 +169,25 @@
     root.querySelector(".hr-up").addEventListener("click",function(){go(-1)});
     root.querySelector(".hr-down").addEventListener("click",function(){go(1)});
     snd.addEventListener("click",function(e){e.stopPropagation();toggleSound()});
-    phone.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();go(1)}else if(e.key==="ArrowUp"){e.preventDefault();go(-1)}else if(e.key==="m"||e.key==="M")toggleSound();else if(e.key===" "){e.preventDefault();var v=slots[1].v;if(v.paused){hold=false;v.play().catch(function(){})}else{hold=true;v.pause()}}});
+    phone.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();go(1)}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();go(-1)}else if(e.key==="m"||e.key==="M")toggleSound();else if(e.key===" "){e.preventDefault();var v=slots[1].v;if(v.paused){hold=false;v.play().catch(function(){})}else{hold=true;v.pause()}}});
     /* drag / swipe, tap, double-tap, hold */
     screen.addEventListener("pointerdown",function(e){
       if(e.target.closest("a,button")||busy)return;
-      drag={y:e.clientY,t:performance.now(),dy:0,moved:false,x:e.clientX};try{screen.setPointerCapture(e.pointerId)}catch(_){}
+      var s=e.pointerType!=="mouse";if(s!==side){side=s;place(0,0)}
+      drag={at:side?e.clientX:e.clientY,t:performance.now(),d:0,moved:false};try{screen.setPointerCapture(e.pointerId)}catch(_){}
       clearTimeout(holdT);holdT=setTimeout(function(){if(drag&&!drag.moved){hold=true;slots[1].v.pause();root.classList.add("held")}},280);
     });
     screen.addEventListener("pointermove",function(e){
-      if(!drag)return;drag.dy=e.clientY-drag.y;
-      if(!drag.moved&&Math.abs(drag.dy)>7){drag.moved=true;clearTimeout(holdT);touched=true;hideHint()}
-      if(drag.moved&&!hold)place(drag.dy,0);
+      if(!drag)return;drag.d=(side?e.clientX:e.clientY)-drag.at;
+      if(!drag.moved&&Math.abs(drag.d)>7){drag.moved=true;clearTimeout(holdT);touched=true;hideHint()}
+      if(drag.moved&&!hold)place(drag.d,0);
     });
     function end(e){
       if(!drag)return;clearTimeout(holdT);var d=drag;drag=null;
       if(hold){hold=false;root.classList.remove("held");if(on&&inView)slots[1].v.play().catch(function(){});return}
-      if(d.moved){var vel=d.dy/Math.max(1,performance.now()-d.t),h=H();
-        if(d.dy<-h*.16||vel<-.45)go(1);else if(d.dy>h*.16||vel>.45)go(-1);else place(0,380);return}
+      if(d.moved){var vel=d.d/Math.max(1,performance.now()-d.t),h=H();
+        if(e.type==="pointercancel")place(0,380);  // the browser took over to scroll the page
+        else if(d.d<-h*.16||vel<-.45)go(1);else if(d.d>h*.16||vel>.45)go(-1);else place(0,380);return}
       if(e.type==="pointercancel")return;
       var now=performance.now();
       if(now-lastTap<320){clearTimeout(tapT);lastTap=0;burstAt(e.clientX,e.clientY);setLike(true);touched=true;return}
@@ -206,6 +211,10 @@
   // The only hero phone since Dec 31 2026 (Dust, Tiles and Dissolve are parked in js/hero-phone.js, not loaded).
   var hero=document.getElementById("top"),title=document.getElementById("heroTitle");if(!hero||!title)return;
   // the empty .hero-phone box is already in index.html, so the headline does not move when the phone arrives
-  box=hero.querySelector(".hero-phone");if(!box){box=document.createElement("div");box.className="hero-phone";hero.insertBefore(box,title)}
-  mount();root.hidden=false;on=true;place(0,0);playCur();setTimeout(showHint,1400);
+  box=hero.querySelector(".hero-phone");if(!box){box=document.createElement("div");box.className="hero-phone";hero.insertBefore(box,title.nextSibling)}
+  mount();root.hidden=false;on=true;place(0,0);playCur();
+  // below 1200px the phone starts half under the fold: show the swipe hint once most of it is on screen
+  if("IntersectionObserver" in window&&window.matchMedia("(max-width:1199px)").matches){
+    var seen=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen.disconnect();setTimeout(showHint,300)}},{threshold:.8});seen.observe(box);
+  }else setTimeout(showHint,1400);
 })();

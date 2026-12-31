@@ -590,4 +590,19 @@ html{-webkit-tap-highlight-color:transparent}
 /* Home hero: room for the Reels phone from the first paint (js/hero-reels.js fills the box). Without it the headline jumped down on phones */
 .hero-phone{position:absolute;z-index:1;left:55%;right:1%;top:12%;bottom:130px;pointer-events:none}
 #top #heroTitle,#top .hero-stats,#top .hero-sub{position:relative;z-index:2}
-@media (max-width:1199px){.hero-phone{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:min(120vw,540px);margin:-.5rem calc(var(--gutter) * -1) .5rem}}
+/* Below 1200px (layout A, Anas picked it Dec 31 2026): title, text and button first, the phone peeks in from below, then the numbers and logos */
+@media (max-width:1199px){
+  .hero{justify-content:flex-start}
+  .hero-sub{order:1;margin-top:.6rem}.hero-phone{order:2}.hero-stats{order:3}.hero-ticker{order:4}
+  .hero-phone{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:min(125vw,540px);margin:1.6rem calc(var(--gutter) * -1) 0}
+  .hero-stats{margin-top:2.2rem}
+}
+/* Desktop: the empty part of the title and text rows lay over the phone and swallowed drags and clicks */
+@media (min-width:1200px){.hero h1{align-self:flex-start}.hero-sub{pointer-events:none}.hero-sub>*{pointer-events:auto}}
+/* Phones: the floating icons and circles sat on top of the text */
+@media (max-width:760px){
+  .hero{padding-top:5.9rem}
+  .hero h1{margin:0 0 .9rem;font-size:min(2.6rem,(100vw - 2*var(--gutter))/9.35)}
+  .hero-sub{margin-top:0;gap:1.1rem}.hero-sub p{max-width:none;font-size:.95rem;line-height:1.5}
+  .hero-social-icons,.hero-particles{display:none}
+}
