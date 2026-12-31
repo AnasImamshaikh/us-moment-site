@@ -586,3 +586,8 @@ html.again #preloader .mark{opacity:0;animation:usmShow .35s 1.1s forwards}
 /* Phones: no blue box from the browser on every tap. Links and buttons dim slightly while pressed instead */
 html{-webkit-tap-highlight-color:transparent}
 @media (hover:none){a:active,button:active{opacity:.75}.fx3d:active,.hf:active{opacity:1}}
+
+/* Home hero: room for the Reels phone from the first paint (js/hero-reels.js fills the box). Without it the headline jumped down on phones */
+.hero-phone{position:absolute;z-index:1;left:55%;right:1%;top:12%;bottom:130px;pointer-events:none}
+#top #heroTitle,#top .hero-stats,#top .hero-sub{position:relative;z-index:2}
+@media (max-width:1199px){.hero-phone{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:min(120vw,540px);margin:-.5rem calc(var(--gutter) * -1) .5rem}}

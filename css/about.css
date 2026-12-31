@@ -21,7 +21,7 @@
 .ab-sub{max-width:42ch;color:var(--paper-a70);font-size:clamp(1rem,.94rem + .3vw,1.15rem);line-height:1.6;margin:0}
 .ab-badge{position:relative;width:clamp(96px,8vw,128px);aspect-ratio:1;border:0;background:none;padding:0;color:var(--paper);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
 .ab-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:abSpin 16s linear infinite}
-.ab-badge text{font-family:var(--f-mono);font-size:10.5px;letter-spacing:2.2px;fill:currentColor}
+.ab-badge text{font-family:var(--f-mono);font-size:10.5px;letter-spacing:1.2px;fill:currentColor}
 .ab-badge span{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:var(--flash);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .ab-badge:hover span{transform:rotate(90deg) scale(1.15)}
 .ab-badge.hit span{transform:rotate(180deg) scale(.8)}
@@ -301,3 +301,14 @@
   .ab-rows .mc:hover:not(.sel) .mc-say{opacity:0;transform:translateY(10px)}
   .ab-rows .mc:hover:not(.sel) .mc-q{opacity:1}
 }
+/* Phones: compact top section. No "Scroll" label and no full-screen height, the founders already show at the bottom of the first screen */
+@media (max-width:760px){
+  .ab-hero{min-height:0;justify-content:flex-start;gap:0;padding-top:6.2rem;padding-bottom:.5rem}
+  .ab-hero .ab-title{margin-top:clamp(2.4rem,11vw,3.4rem)}
+  .ab-hero-foot{margin-top:clamp(1.3rem,6vw,1.8rem)}
+  .ab-scroll{display:none}
+  .ab-founders{padding-top:2rem}
+  .ab-f-head{gap:.35rem 2rem;margin-bottom:1rem}.ab-f-head .eyebrow{margin-bottom:.5em}
+  .ab-glow{-webkit-mask:linear-gradient(transparent,#000 22%,#000 55%,transparent);mask:linear-gradient(transparent,#000 22%,#000 55%,transparent)}
+}
+@media (max-height:500px) and (hover:none){.ab-scroll{display:none}}

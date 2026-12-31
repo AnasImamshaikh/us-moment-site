@@ -84,7 +84,7 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
         card.addEventListener("pointerleave",function(){card.style.setProperty("--rx","0deg");card.style.setProperty("--ry","0deg")});
       }
     });
-    if(G&&ST&&!reduced)G.fromTo($$(".fx3d",fg),{opacity:0,y:60,rotate:function(i){return i?4:-4}},{opacity:1,y:0,rotate:0,duration:1.1,ease:"power3.out",stagger:.15,scrollTrigger:{trigger:fg,start:"top 82%"}});
+    if(G&&ST&&!reduced)G.fromTo($$(".fx3d",fg),{opacity:0,y:60,rotate:function(i){return i?4:-4}},{opacity:1,y:0,rotate:0,duration:1.1,ease:"power3.out",stagger:.15,scrollTrigger:{trigger:fg,start:innerWidth<=760?"top 100%":"top 82%"}});
   }
 
   /* ---------- crew: two moving rows; hover/tap grows a face + highlights the name ---------- */
@@ -194,6 +194,6 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
 
 /* scroll-in reveal for the Work with us cards and other late sections (Melvin: content appears as you scroll) */
 (function(){if(!window.gsap||!window.ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- gsap.utils.toArray(".ab-join-head,.ab-c-head,.ab-f-head").forEach(function(h){gsap.from(h.children,{opacity:0,y:30,duration:.7,stagger:.1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 85%"}})});
+ /* .ab-c-head and .ab-f-head already have their entrance further up; animating them twice left headings half invisible */gsap.utils.toArray(".ab-join-head").forEach(function(h){gsap.from(h.children,{opacity:0,y:30,duration:.7,stagger:.1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 85%"}})});
  var cards=gsap.utils.toArray(".ab-join-card");if(cards.length)gsap.from(cards,{opacity:0,y:50,rotate:1.5,duration:.8,stagger:.12,ease:"power3.out",clearProps:"transform",scrollTrigger:{trigger:".ab-join-grid",start:"top 85%"}});
 })();

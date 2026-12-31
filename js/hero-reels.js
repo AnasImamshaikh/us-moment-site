@@ -38,9 +38,6 @@
     down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
   };
   var css=`
-.hero-phone{position:absolute;z-index:1;left:55%;right:1%;top:12%;bottom:130px;pointer-events:none}
-#top #heroTitle,#top .hero-stats,#top .hero-sub{position:relative;z-index:2}
-@media (max-width:1199px){.hero-phone{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:min(120vw,540px);margin:-.5rem calc(var(--gutter) * -1) .5rem}}
 .hr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,18px);pointer-events:none;perspective:1400px;container-type:size}
 @media (min-width:1200px){.hr{justify-content:flex-end;padding-right:clamp(1rem,3vw,3.5rem)}}
 .hr[hidden]{display:none}
@@ -208,6 +205,7 @@
   }
   // The only hero phone since Dec 31 2026 (Dust, Tiles and Dissolve are parked in js/hero-phone.js, not loaded).
   var hero=document.getElementById("top"),title=document.getElementById("heroTitle");if(!hero||!title)return;
-  box=document.createElement("div");box.className="hero-phone";hero.insertBefore(box,title);
+  // the empty .hero-phone box is already in index.html, so the headline does not move when the phone arrives
+  box=hero.querySelector(".hero-phone");if(!box){box=document.createElement("div");box.className="hero-phone";hero.insertBefore(box,title)}
   mount();root.hidden=false;on=true;place(0,0);playCur();setTimeout(showHint,1400);
 })();
