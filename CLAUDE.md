@@ -395,7 +395,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231z`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231za`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
@@ -530,10 +530,12 @@ before moving to Section 2 (Services / switchboard) and onward.
 - ✅ **Phone heroes (Dec 31 2026, Anas).** Home: the empty `.hero-phone` box sits in index.html and its size rules in base.css, so the headline no
   longer jumps when `js/hero-reels.js` adds the phone; keep it there. About (760px and below): no "Scroll" label, no full-screen height, the
   founders peek in on the first screen. The round badge text is spaced to fit its circle (it used to run "MUMBAIUS MOMENT" together).
-- ✅ **Home hero below 1200px = layout A (Dec 31 2026, Anas picked it from four).** Title, text and button first, the Reels phone peeks in from
-  below, then numbers and logos (CSS `order` at the end of base.css; desktop unchanged). Phones (760px and below) have no floating icons or
-  circles. **Touch: reels change with a sideways swipe**, up/down always scrolls the page (it used to get stuck on the phone); mouse drag is
-  still up/down. The swipe hint waits until most of the phone is on screen.
-  Desktop: the title and text rows no longer cover the phone, so dragging and clicking work on all of it.
+- ✅ **Home hero below 1200px: no phone graphic (Dec 31 2026, Anas; first tried with the phone under the button, then removed).** Big title, text,
+  button, then numbers and logos at the bottom of the first screen (rules at the end of base.css). `js/hero-reels.js` only starts from 1200px up,
+  so phones don't load its videos. Phones (760px and below) have no floating icons or circles. Desktop unchanged, except that the title and text
+  rows no longer cover the phone, so dragging and clicking work on all of it. On touch screens that wide, reels change with a sideways swipe so
+  up/down still scrolls the page.
 - ✅ **Crew change (Dec 31 2026, team via Anas).** Aryan has a new photo on the blue background; Faika Dalvi and Ananya Ahuja are off the
   About page and their photos are deleted. 20 crew members now, 10 in each row.
+- ✅ **Title font before the page shows (Dec 31 2026).** Home keeps the loading screen until Fraunces has arrived, 3.5s at most (intro block in
+  base.js), because the big phone title re-wrapped from five rows to four in view on slow connections.

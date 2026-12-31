@@ -45,12 +45,15 @@ function usmLoader(el,done){
 
 /* Intro start (Dec 2026). Runs as soon as this file is ready and never waits for images or video. First visit in a
    session: usmLoader, about 2s, 3.5s at most. Later pages: straight in once the fonts are ready, 0.8s at most.
-   On the home page it also waits for home.js, which splits the headline into letters and builds the hero numbers.
+   On the home page it also waits for home.js, which splits the headline into letters and builds the hero numbers, and for the title font.
    If anything here fails or takes 6s, the "Intro failsafe" rules at the end of base.css clear the overlay instead. */
 (function(){var el=document.getElementById("preloader"),root=document.documentElement,home=document.querySelector('script[src*="js/home.js"]'),left=home?2:1,over=false,seen=false;
  function part(){if(--left)return;if(el)el.style.display="none";root.classList.add("intro-on");introAnim()}
  function done(){if(!over){over=true;part()}}
- if(home){home.addEventListener("load",part);home.addEventListener("error",part)}
+ if(home){home.addEventListener("load",part);home.addEventListener("error",part);
+     /* the big title also waits for its own font, 3.5s at most, or it would re-wrap in view on a slow connection */
+     if(document.fonts&&document.fonts.load){left++;var ready=false,font=function(){if(!ready){ready=true;part()}};
+      Promise.all([document.fonts.load("600 40px Fraunces"),document.fonts.load("italic 400 40px Fraunces")]).then(font,font);setTimeout(font,3500)}}
  if(!el||getComputedStyle(el).visibility==="hidden"){done();return}
  root.classList.add("js-on");
  setTimeout(function(){if(left>0){root.style.setProperty("--intro-wait","0s");root.classList.remove("js-on")}},6000);

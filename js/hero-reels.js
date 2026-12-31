@@ -2,7 +2,8 @@
    Mouse: drag up or down, or the arrows beside it. Touch: swipe left or right, because swiping up and down must scroll the page.
    The arrow keys work when it has focus. Autoplays and moves on to the next reel when one ends. Tap = sound on/off, double-tap = like (heart burst), press and hold = pause.
    Only 3 slides exist (previous / current / next) and they rotate, so the feed loops forever and only 3 videos load.
-   Mounts itself into .hero-phone (index.html): right of the headline from 1200px up, below the button on smaller screens.
+   Mounts itself into .hero-phone (index.html): right of the headline, only from 1200px up. Smaller screens have no
+   phone (Anas, Dec 31 2026), so nothing here starts and no video loads until the window is wide enough.
    Clips: assets/hero-reels/<id>.mp4 (576x1024, 8s, with sound, cut from _media/reels). The 5 reels with no original on
    disk fall back to assets/work-reels/<id>.mp4 (480x854, 6s, silent) until better files arrive. */
 (function(){
@@ -212,9 +213,7 @@
   var hero=document.getElementById("top"),title=document.getElementById("heroTitle");if(!hero||!title)return;
   // the empty .hero-phone box is already in index.html, so the headline does not move when the phone arrives
   box=hero.querySelector(".hero-phone");if(!box){box=document.createElement("div");box.className="hero-phone";hero.insertBefore(box,title.nextSibling)}
-  mount();root.hidden=false;on=true;place(0,0);playCur();
-  // below 1200px the phone starts half under the fold: show the swipe hint once most of it is on screen
-  if("IntersectionObserver" in window&&window.matchMedia("(max-width:1199px)").matches){
-    var seen=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen.disconnect();setTimeout(showHint,300)}},{threshold:.8});seen.observe(box);
-  }else setTimeout(showHint,1400);
+  var wide=window.matchMedia("(min-width:1200px)");
+  function start(){if(on||!wide.matches)return;mount();root.hidden=false;on=true;place(0,0);playCur();setTimeout(showHint,1400)}
+  start();if(wide.addEventListener)wide.addEventListener("change",start);
 })();
