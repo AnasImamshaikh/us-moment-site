@@ -515,3 +515,32 @@ a.viral-card{display:block;color:inherit;text-decoration:none}
 /* Nav fix (Nov 18 2026): the live backdrop blur streaked in Chrome (GPU) over moving/masked content like the About crew
    marquee. Scrolled nav is now solid ink with no backdrop-filter; .nav.nav-top (page top) stays transparent. */
 header.nav,.nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink)}
+/* Intro failsafe (Dec 2026): base.js adds .js-on to <html> when it takes over the intro. If it never does (script blocked,
+   broken or very slow) the overlay and the hidden headlines clear by themselves; with JavaScript off, straight away. */
+@keyframes usmClear{to{opacity:0;visibility:hidden}}
+@keyframes usmShow{to{opacity:1;transform:none}}
+html:not(.js-on) #preloader{animation:usmClear .5s var(--intro-wait,5s) forwards}
+html:not(.js-on) :is(.hero h1 .line span,.ab-w,.reveal){animation:usmShow .6s var(--intro-wait,5s) forwards}
+@media (scripting:none){html{--intro-wait:0s}}
+/* Hero numbers and intro text stay hidden until their own animation starts, so they no longer flash as the logo screen fades */
+html.js-on:not(.intro-on) :is(.hero-sub,.hero-stats .stat){opacity:0}
+/* ---- Team changes, Dec 31 2026 ---- */
+/* Hero: three-line headline + the numbers stay clear of the phone (it sits on the right from 1200px up) */
+@media (min-width:1200px){.hero h1{font-size:clamp(4.2rem,6vw,7.4rem);line-height:.98;max-width:none}
+  .hero-stats{max-width:min(62rem,calc(62vw - var(--gutter)));gap:1.5rem 1.4rem}}
+@media (max-width:520px){.hero h1{font-size:min(2.35rem,8.7vw)}}
+/* What we do: the real Instagram profile picture of usmoment.in (blue #0046fd, white logo at 64% width), rebuilt from the
+   logo file so it stays sharp; same picture + username in the story header, as on Instagram */
+.ws-av,.ws-ava{background:#0046fd;color:#fff}
+.ws-av .logo-img,.ws-ava .logo-img{width:64%;height:auto}
+.ws-head .ws-ava{width:40px;height:40px;box-shadow:0 0 0 1.5px #ffffff59}
+.ws-head b{font-size:.86rem;letter-spacing:.005em}
+a.ws-handle{text-decoration:none;transition:color .25s}a.ws-handle:hover,a.ws-handle:focus-visible{color:var(--signal);text-decoration:underline;text-underline-offset:3px}
+/* clip, not hidden: "hidden" let phones scroll the section inside itself when focusing a field, which moved the cat onto the form */
+.contact{overflow:clip}
+/* Headline switcher (js/hero-headline.js) */
+.pv-head{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:#f3f1e8;color:#131a5e;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px -12px #0008}
+.pv-head small{font-size:inherit;opacity:.6;margin-right:4px}.pv-head button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;border-radius:999px;padding:.55em .9em;min-height:28px;background:transparent;color:inherit;cursor:pointer}
+.pv-head button[aria-pressed=true]{background:#131a5e;color:#d7ff3d}body:has(#menu-overlay.open) .pv-head{display:none}
+@media (max-width:700px){.pv-head button{min-width:40px;min-height:40px}.pv-head button span{display:none}}
+.hero h1 small{font-size:.52em;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--paper-a70)}

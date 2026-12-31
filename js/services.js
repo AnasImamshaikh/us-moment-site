@@ -5,14 +5,14 @@
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var U=function(id){return"https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w=1000&h=640&q=80"};
   var S=[
-    {t:"Social Media",d:"Day-to-day posting and community management, built around how people scroll, which is rarely how brands wish they did.",g:"We read the comments, all of them",img:"1759215524472-1b0686fdbd87"},
+    {t:"Social Media",d:"We make your brand the account people actually look forward to seeing.",g:"Less scrolling past. More stopping by.",img:"1759215524472-1b0686fdbd87"},
     {t:"Content Strategy",d:"The plan behind the posts. What to make, when to post it and why it’ll land, mapped to what your audience actually wants next.",g:"A calendar with a reason behind it",img:"1586936893354-362ad6ae47ba"},
-    {t:"Video Production",d:"Our team runs the whole production, from casting and locations on shoot day to the final edit, and every frame is shot with the feed in mind.",g:"Shot and edited under one roof",img:"1612544409025-e1f6a56c1152"},
+    {t:"Video Production",d:"We make things worth watching. Not just things worth uploading.",g:"From script to screen, we’ve got it.",img:"1612544409025-e1f6a56c1152"},
     {t:"Meta Ads",d:"Relatable enough to pass for organic content. Sharp enough to sell in the first five seconds.",g:"Creative that earns its budget",img:"1603145733146-ae562a55031e"},
     {t:"Creator Collabs",d:"The right creators, briefed properly, paid fairly and delivering on time. We find whoever your audience already trusts.",g:"Vetted creators, managed end to end",img:"1695408247109-3bf125ad0538"},
     {t:"YouTube Management",d:"Channels grown, revived and run end to end. Thumbnails, titles, upload strategy, the whole engine.",g:"Growth you can see in your analytics",img:"1526915303387-35900bc4ff33"},
-    {t:"Creative Direction",d:"The throughline across every platform and pitch deck. One creative vision, applied consistently, so nothing feels like a rebrand mid-campaign.",g:"Consistent across every touchpoint",img:"1758691736836-0413b066787a"},
-    {t:"Branding",d:"Positioning and identity, down to the tone of voice, so the brand has a full personality beyond the logo file. We build brands people recognise mid-scroll.",g:"Strategy to style guide, one team",img:"1763307411452-43cfd9f516ce"}
+    {t:"Creative Direction",d:"We give good ideas somewhere to go.",g:"Big ideas. Even better execution.",img:"1758691736836-0413b066787a"},
+    {t:"Branding",d:"More than a pretty logo. An entire personality.",g:"Recognisable without introductions.",img:"1763307411452-43cfd9f516ce"}
   ];
   var n=function(i){return String(i+1).padStart(2,"0")};
   var ICO={"Social Media":"<path d=\"M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z\"/><path d=\"M12 15.5s-3-1.8-3-4a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 2.2-3 4-3 4z\"/>","Content Strategy":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M12 3.5V1.5M20.5 12h2\"/>","Video Production":"<rect x=\"3\" y=\"6.5\" width=\"13\" height=\"11\" rx=\"2\"/><path d=\"m16 10.5 5-3v9l-5-3\"/>","Meta Ads":"<path d=\"M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z\"/><path d=\"M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11\"/>","Creator Collabs":"<circle cx=\"8.5\" cy=\"8\" r=\"3\"/><circle cx=\"16.5\" cy=\"9.5\" r=\"2.5\"/><path d=\"M3 19a5.5 5.5 0 0 1 11 0M14.5 15.2A4.5 4.5 0 0 1 21 19\"/>","YouTube Management":"<rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"4\"/><path d=\"m10 9.2 5 2.8-5 2.8z\"/>","Creative Direction":"<path d=\"M12 2.5l1.8 5.2L19 9.5l-5.2 1.8L12 16.5l-1.8-5.2L5 9.5l5.2-1.8z\"/><path d=\"M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z\"/>","Branding":"<path d=\"M6 3.5h12l3 5-9 12-9-12z\"/><path d=\"M3 8.5h18M9.5 3.5 8 8.5l4 12 4-12-1.5-5\"/>"};
@@ -63,11 +63,11 @@
   var el=document.getElementById("flow");if(!el)return;
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,mob=window.matchMedia("(max-width:900px)");
   var S=[
-    {t:"Discovery call",d:"We get to know you, your page and what you want from it.",items:["A call with the founders","Your goals, audience and budget","What has and hasn't worked","A quick audit of your page"]},
-    {t:"Proposal",d:"A clear plan you can say yes to.",items:["Strategy and content pillars","Scope, timelines, deliverables","Project or retainer","One clear quote"]},
-    {t:"Kickoff",d:"Your brand, our team, one calendar.",items:["Brand and tone deep-dive","Access to pages and assets","Month-one content calendar","Your team meets ours"]},
-    {t:"Create",d:"Ideas, scripts and shoots, made in-house.",items:["Concepts and scripts for sign-off","Shoot days and creators","Editing and motion","Review rounds with you"]},
-    {t:"Launch & grow",d:"Posted, boosted, measured, then again.",items:["Posting and community","Meta ads and YouTube","A monthly report you can act on","Next month planned off the numbers"]}
+    {t:"Discovery call",d:"First, let’s figure out what we’re getting ourselves into.",items:["The big picture","Goals &amp; expectations","Getting to know you"]},
+    {t:"Proposal",d:"A plan, a direction and a reason to get excited.",items:["Creative direction","Scope &amp; timelines","The finer details"]},
+    {t:"Kickoff",d:"Alright, let’s get the ball rolling.",items:["Brand deep dive","Getting everyone aligned","Setting things in motion"]},
+    {t:"Create",d:"From random thoughts to things worth putting out there.",items:["Ideas &amp; scripts","Production","Edits &amp; refinements"]},
+    {t:"Launch & grow",d:"The world gets to see what we’ve been cooking.",items:["Publishing","Learning &amp; improving","What’s next?"]}
   ];
   var R=["DTQDNftCP7D","DUm40gWCFPH","DaiQz4ATL69","DYeDiv1Mson","Dbs0OH0NQHu","DZsDUa7CMFY","DL494kaJ1NF","DXWphGyk-aF","DYe0j0UNqGb"];
   var cal="";for(var c=0;c<28;c++)cal+='<i style="--i:'+c+'"'+([1,3,5,8,10,12,15,17,19,22,24,26].indexOf(c)>-1?' class="on c'+(c%3)+'"':'')+'></i>';

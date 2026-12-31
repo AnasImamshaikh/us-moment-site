@@ -8,20 +8,46 @@
    - filters: which chips the card appears under (keys of WORK_FILTERS).
    - stat: the big number shown on the card. results: the "Results by platform" blocks on the case page.
      A stat with a link opens that reel on Instagram.
+   - page: {url,label} adds a link to the brand's own page under "More on the feed".
    - The case page lives at case.html?b=<slug>. */
 const WORK_FILTERS={social:"Social & IPs",ads:"Meta Ads",launch:"Launches & Events",youtube:"YouTube",production:"Production"};
 const CASES=[
+{slug:"house-of-govinda",name:"The House of Govinda",logo:"house-of-govinda.png",
+ category:"Social Media Management",filters:["social"],status:"Current",timeline:"Ongoing",
+ service:"Social media management, content IPs",
+ headline:"115K+ views for a designer label, built one Mr. G story at a time.",
+ summary:"Building The House of Govinda on Instagram through original IPs, founder-led content and series that put Mr. G at the centre.",
+ stat:{v:"115K+",l:"views across our top three reels"},
+ ask:"Make The House of Govinda a name people remember and return to, with content that goes beyond showing clothes.",
+ made:"A founder-first Instagram strategy: our IP Dear Mr. G, founder-led videos, and series with Mr. G on weddings, holidays, style and more.",
+ happened:"Our top three reels alone crossed 115K views and 3.6K interactions, with Dear Mr. G leading at 80K+ views and saved and shared widely.",
+ results:[{p:"Instagram, top three reels",s:[{l:"Views",v:"115K+"},{l:"Views on the top reel",v:"80K+",link:"https://www.instagram.com/reel/DgUuh7QI4BA/"},{l:"Interactions",v:"3.6K+"},{l:"Shares",v:"1.6K+"},{l:"Saves",v:"750+"}]}],
+ links:["https://www.instagram.com/reel/DgUuh7QI4BA/","https://www.instagram.com/reel/DfXC6IBOmiy/","https://www.instagram.com/reel/Dfhh2PCOqWn/"]},
+
+{slug:"isl",name:"MG Indian Super League",logo:"isl.png",
+ category:"Video Content, YouTube",filters:["youtube","production"],status:"Current",timeline:"2026-27 season",
+ service:"Video content",
+ headline:"Nearly 500K views for the MG ISL, keeping the game alive between matches.",
+ summary:"Keeping fans close to the MG ISL all season with content around the players, the matches and the moments.",
+ stat:{v:"~500K",l:"views across our top three videos"},
+ ask:"Keep fans interested and talking when there is no match on.",
+ made:"A steady stream of between-match content: player stories, match moments, round-ups, compilations and more.",
+ happened:"Our top three videos pulled in nearly 500K views and 3.4K+ likes, with the biggest one alone reaching almost 200K views.",
+ results:[{p:"YouTube, top three videos",s:[{l:"Views",v:"~500K"},{l:"Views on the top video",v:"~200K"},{l:"Team goals video",v:"170K",link:"https://youtu.be/yZbAQucqiWE"},{l:"Views on each video",v:"100K+"},{l:"Likes",v:"3.4K+"}]}],
+ links:["https://youtu.be/FLpRej2jlDQ","https://youtu.be/Po-g2IVuNnA","https://youtu.be/yZbAQucqiWE"]},
+
 {slug:"ceat-specialty",name:"CEAT Specialty",logo:"ceat-specialty.png",cover:"assets/work/ceat-specialty.jpg",
  category:"Socials, YouTube & Creator Collabs",filters:["social","youtube","launch"],status:"Current",timeline:"Ongoing",
  service:"Social media, YouTube, creator collabs",
- headline:"Making a tyre brand fun, and doubling its following along the way.",
- summary:"Social media for CEAT Specialty across India and Europe, including coverage of Bauma in Delhi and EXCON in Bengaluru, their biggest events.",
+ headline:"We gave tyres a social life and doubled its following along the way.",
+ summary:"Social media for CEAT Specialty across India and Europe, including coverage of BAUMA in Delhi and EXCON in Bengaluru, their biggest events.",
  stat:{v:"20.09K",l:"followers, up from 9.8K"},
  ask:"Build CEAT Specialty’s social media presence with a fun approach to a tyre brand.",
- made:"Funky content across Instagram, Meta and YouTube that breaks the stereotype that tyre brands can’t be fun, plus coverage of Bauma in Delhi and EXCON in Bengaluru, their biggest events.",
+ made:"Funky content across Instagram, Meta and YouTube that breaks the stereotype that tyre brands can’t be fun, plus coverage of BAUMA in Delhi and EXCON in Bengaluru, their biggest events.",
  happened:"We grew their social media following from 9.8K to 20.09K, while also managing their international markets, including Europe, ANZ and the UK.",
  results:[{p:"Instagram, Meta & YouTube",s:[{l:"Views",v:"21.7M"},{l:"Followers",v:"20.09K"},{l:"Followers when we started",v:"9.8K"}]}],
- links:["https://www.instagram.com/reel/DaiQz4ATL69/","https://www.instagram.com/reel/DZz7XP1SJBu/","https://www.instagram.com/reel/Dd6nO-mTA-q/","https://www.instagram.com/reel/DY4ygKSzd7x/"]},
+ links:["https://www.instagram.com/reel/DaiQz4ATL69/","https://www.instagram.com/reel/DZz7XP1SJBu/","https://www.instagram.com/reel/Dd6nO-mTA-q/","https://www.instagram.com/reel/DY4ygKSzd7x/"],
+ page:{url:"https://www.instagram.com/ceatspecialtyindia/",label:"@ceatspecialtyindia"}},
 
 {slug:"siciliana",name:"Siciliana",featured:true,logo:"siciliana.png",cover:"assets/campaigns/siciliana.jpg",video:"assets/work-reels/DaVKgn6uMlQ.mp4",poster:"assets/work-reels/DaVKgn6uMlQ.jpg",
  category:"Social Media Management",filters:["social","launch"],status:"Current",timeline:"Ongoing",
@@ -120,7 +146,7 @@ const CASES=[
 {slug:"candid",name:"Candid",logo:"candid.png",
  category:"Social & IPs",filters:["social"],status:"Current",timeline:"Ongoing",
  service:"Social media, brand reels, influencer content",
- headline:"Making khujli relatable, one everyday situation at a time.",
+ headline:"Khujli happens. We happened to make content out of it.",
  summary:"Social media campaigns, brand reels and influencer-led content.",
  ask:"Candid wanted to grow its social media presence and get people to engage more with relatable content around everyday situations and khujli.",
  made:"A mix of reels, carousels, static posts and scripted videos, using trends, everyday situations and seasonal moments to make the content more relatable.",
@@ -259,9 +285,10 @@ const CASES=[
  links:["https://www.instagram.com/reel/DawmthcicGo/","https://www.instagram.com/reel/DamY_MuK3ah/","https://www.instagram.com/reel/DaX6A0VtyXT/","https://www.instagram.com/reel/DaXmWcTi9cL/","https://www.instagram.com/reel/DaQV_TTNqYz/","https://www.instagram.com/reel/DaP1dXSinz9/"]}
 ];
 
-/* Work page order: the client's Top 18 lead the brand grid, then every other case in CASES order.
+/* Work page order (client, Dec 2026): new work first (HOG, ISL, Bhuvan Bam), then every brand whose case study and reels are
+   ready, then case studies without reels, then the brands still waiting for a case study.
    Slugs missing from CASES come from WORK_SOON and show as "case study coming soon" cards (not clickable). */
-const WORK_TOP=["ceat-specialty","netflix","siciliana","uber","walters","nykaa","the-croffle-guys","amazon-prime","bar-bank","mubi","pop-upi","paper-boat-zero","so-positive","vinyl-pop-up","bhuvan-bam","olly-fest","scalpe-pro","wamiqa-gabbi"];
+const WORK_TOP=["house-of-govinda","isl","bhuvan-bam","ceat-specialty","bar-bank","siciliana","walters","the-croffle-guys","pop-upi","edit","mood-banana","elra","candid","paper-boat-zero","la-shield","vinyl-pop-up","olly-fest","scalpe-pro","gong","fossae","comart","bar-stock-exchange","nykaa","antimattr","netflix","uber","amazon-prime","mubi","so-positive","wamiqa-gabbi"];
 const WORK_SOON={
   "netflix":{name:"Netflix",logo:"netflix.png",category:"Social & IPs",filters:["social"]},
   "uber":{name:"Uber",logo:"uber.png",category:"Social & IPs",filters:["social"]},
@@ -273,6 +300,8 @@ const WORK_SOON={
 };
 /* Up to 3 reels per brand (codes from js/reels-data.js). The first one is the brand card's cover. */
 const CASE_REELS={
+  "house-of-govinda":["Dfhh2PCOqWn","DgUuh7QI4BA","DfXC6IBOmiy"],
+  "isl":["Po-g2IVuNnA","FLpRej2jlDQ","yZbAQucqiWE"],
   "ceat-specialty":["DaiQz4ATL69","DY4ygKSzd7x","DZz7XP1SJBu"],
   "siciliana":["Dd1RKqYO6cu","DdjRAvbN2Ww","DdY4JpGuFLD"],
   "walters":["DUTBy2BAjZM","DZsDUa7CMFY","Dd1GlDniWVz"],

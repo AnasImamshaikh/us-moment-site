@@ -164,3 +164,8 @@
 .sv-pico svg{width:26px;height:26px}
 @media (max-width:1000px){.sv-ico{width:38px;height:38px}.sv-ico svg{width:19px;height:19px}.sw-item:hover .sv-ico,.sw-item.active .sv-ico{transform:none}.sw-item.open .sv-ico{background:var(--flash);border-color:var(--flash)}}
 @media (prefers-reduced-motion:reduce){.sw-item.active .sv-ico svg{animation:none}}
+/* Dec 2026 (client): the supporting line sits directly under the headline; closing aside under the process */
+.sv-hero{grid-template-columns:1fr}
+.sv-hero p{margin:1rem 0 .4rem;max-width:56ch}
+.flow-twist{margin:clamp(1.2rem,.9rem + 1vw,1.8rem) 0 0;font-family:var(--f-display);font-style:italic;font-size:clamp(1.05rem,.95rem + .4vw,1.35rem);color:var(--flash);text-align:center}
+.sv-hero h1{text-wrap:balance}

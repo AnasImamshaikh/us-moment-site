@@ -25,7 +25,7 @@ const BRANDS={
   "tbf":{n:"TBF (To Be Frank)",logo:"tbf.png",ar:1.47},
   "the-croffle-guys":{n:"The Croffle Guys",logo:"the-croffle-guys.png",ar:2.14},
   "terractive":{n:"Terractive",logo:"terractive.png",ar:6.02},
-  "isl":{n:"Indian Super League"},
+  "isl":{n:"MG Indian Super League",logo:"isl.png",ar:.76},
   "bar-bank":{n:"Bar Bank"},
   "vinyl-pop":{n:"Vinyl Pop"},
   "walters":{n:"Walters",logo:"walters.png",ar:4},
@@ -54,7 +54,7 @@ const BRANDS={
 /* One scrolling row (client request, Nov 2026): monochrome by default, click/tap a logo to reveal its
    official colours. Order is interleaved so the big names are spread out. */
 const BRAND_ROWS=[
-  ["netflix","amazon-prime","ceat-specialty","elra","nykaa","house-of-govinda","siciliana","tbf","the-croffle-guys","walters","antimattr","pho-table","uber","candid","bold-care","so-positive","mood-banana","gong","mubi","gush","licious","terractive","la-shield","comart","fossae","brooklyn-bread"]
+  ["netflix","amazon-prime","ceat-specialty","isl","elra","nykaa","house-of-govinda","siciliana","tbf","the-croffle-guys","walters","antimattr","pho-table","uber","candid","bold-care","so-positive","mood-banana","gong","mubi","gush","licious","terractive","la-shield","comart","fossae","brooklyn-bread"]
 ];
 (function(){
   var holders=document.querySelectorAll("[data-logo-wall]");

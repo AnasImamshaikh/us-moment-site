@@ -50,11 +50,14 @@ var st=document.createElement("style");st.textContent=
 ".mo-heart{position:absolute;left:50%;top:6px;color:var(--gold);font-size:1.05rem;pointer-events:none;animation:moh .9s ease-out forwards}"+
 "@keyframes moh{to{transform:translate(-50%,-38px) scale(1.5);opacity:0}}"+
 ".mo-conf{position:absolute;width:7px;height:7px;pointer-events:none;z-index:7}"+
-"@media (max-width:900px){.mo{width:56px;height:58px}}";
+/* phones: the cat has its own lane above the button and talks sideways, so it never covers a field */
+"@media (max-width:900px){.mo{width:56px;height:58px}.contact-form.has-mo .contact-submit{margin-top:46px}"+
+".mo-say{bottom:auto;top:50%;left:auto;right:calc(100% + 12px);max-width:min(250px,calc(100vw - 2*var(--gutter) - 92px));transform-origin:100% 50%;transform:translate(8px,-50%) scale(.9)}.mo-say.on{transform:translate(0,-50%) scale(1)}"+
+".mo-say:after{top:50%;left:100%;margin:-6px 0 0;border-color:transparent transparent transparent var(--ink)}}";
 document.head.appendChild(st);
 var mo=document.createElement("div");mo.className="mo";mo.setAttribute("aria-hidden","true");mo.innerHTML=SVG;
 var say=document.createElement("div");say.className="mo-say";var zz=document.createElement("span");zz.className="mo-z";zz.textContent="z z";
-mo.appendChild(say);mo.appendChild(zz);sec.appendChild(mo);mo.style.opacity="0";
+mo.appendChild(say);mo.appendChild(zz);sec.appendChild(mo);form.classList.add("has-mo");mo.style.opacity="0";
 function q(c){return mo.querySelector(".mo-"+c)}
 var P={all:q("all"),tail:q("tail"),body:q("body"),head:q("head"),el:q("el"),er:q("er"),open:q("open"),pupils:q("pupils"),shut:q("shut"),joy:q("joy"),blush:q("blush"),pl:q("pl"),pr:q("pr"),laptop:q("laptop"),shadow:q("shadow"),tag:q("tag")};
 function T(el,v){el.setAttribute("transform",v)}
@@ -63,14 +66,17 @@ function T(el,v){el.setAttribute("transform",v)}
 var x=0,y=0,vx=0,vy=0,tx=0,ty=0,mode="hidden",arrived=false,focusEl=null,lastAct=performance.now(),sayT=0,hush=0;
 var blinkAt=performance.now()+2000,blinkT=0,twitchAt=performance.now()+3000,twitchT=0,twitchSide=1,happyUntil=0,flipT=0,typePulse=0,typeSide=0,hopPhase=0,wake=0;
 function size(){var r=mo.getBoundingClientRect();return{w:r.width||68,h:r.height||71}}
-function rel(el){var a=el.getBoundingClientRect(),b=sec.getBoundingClientRect();return{l:a.left-b.left,t:a.top-b.top,r:a.right-b.left,b:a.bottom-b.top,w:a.width,h:a.height}}
+function rel(el){var a=el.getBoundingClientRect(),b=sec.getBoundingClientRect();var st=sec.scrollTop;return{l:a.left-b.left,t:a.top-b.top+st,r:a.right-b.left,b:a.bottom-b.top+st,w:a.width,h:a.height}}
 function homeSpot(){var s=size(),btn=rel(form.querySelector(".contact-submit"));
  if(innerWidth>900){var left=rel(sec.querySelector(".contact-left")),pill=rel(sec.querySelector(".contact-pill"));return{x:left.l+Math.min(left.w-s.w,pill.w+28),y:pill.t+pill.h-s.h+4}}
  return{x:btn.r-s.w-10,y:btn.t-s.h+4}}
-function perch(el){var box=el.closest(".field")||el,s=size(),r=rel(box);return{x:Math.max(4,r.r-s.w-14),y:r.t-s.h+5}}
+function perch(el){if(innerWidth<=900)return homeSpot();var box=el.closest(".field")||el,s=size(),r=rel(box);return{x:Math.max(4,r.r-s.w-14),y:r.t-s.h+5}}
 function go(p,m){tx=p.x;ty=p.y;mode=m||"sit";if(calm){x=tx;y=ty}}
-function talk(t,ms){if(performance.now()<hush)return;say.textContent=t;say.style.setProperty("--dx","0px");var b=say.getBoundingClientRect(),sb=sec.getBoundingClientRect(),pad=10,dx=0;if(b.right>sb.right-pad)dx=sb.right-pad-b.right;if(b.left+dx<sb.left+pad)dx=sb.left+pad-b.left;say.style.setProperty("--dx",dx+"px");
- say.classList.remove("on");void say.offsetWidth;say.classList.add("on");clearTimeout(sayT);sayT=setTimeout(function(){say.classList.remove("on")},ms||3400)}
+var sayW=0;
+/* desktop: keep the bubble inside the section wherever the cat walks (phones: it talks sideways, see the CSS) */
+function fitSay(w){if(!sayW||innerWidth<=900)return;var c=x+w/2,h=sayW/2,W=sec.clientWidth,dx=0;if(c+h>W-12)dx=W-12-c-h;if(c-h+dx<12)dx=12-c+h;say.style.setProperty("--dx",dx.toFixed(1)+"px")}
+function talk(t,ms){if(performance.now()<hush)return;say.textContent=t;say.style.setProperty("--dx","0px");var b=say.getBoundingClientRect(),sb=sec.getBoundingClientRect(),pad=10,dx=0;var mv=tx-x;if(b.right+mv>sb.right-pad)dx=sb.right-pad-b.right-mv;if(b.left+mv+dx<sb.left+pad)dx=sb.left+pad-b.left-mv;say.style.setProperty("--dx",dx+"px");
+ sayW=say.offsetWidth;say.classList.remove("on");void say.offsetWidth;say.classList.add("on");clearTimeout(sayT);sayT=setTimeout(function(){say.classList.remove("on")},ms||3400)}
 function pick(a){return a[Math.random()*a.length|0]}
 function poke(){lastAct=performance.now();if(mode==="sleep"){mode="sit";mo.classList.remove("sleeping");wake=performance.now();talk(pick(["!! i was NOT asleep","huh? oh. hi. typing, yes.","5 more minu- ok ok i'm up"]),2200)}}
 
@@ -109,14 +115,17 @@ form.addEventListener("input",function(e){poke();var el=e.target;
  if(el.name==="email"){clearTimeout(emailTimer);emailTimer=setTimeout(function(){var v=el.value.trim();if(!v)return;if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){talk(pick(Q.emailOk));cheer()}else talk(pick(Q.emailBad))},900)}});
 form.addEventListener("change",function(e){if(e.target.name==="need"){var t=Q.need[e.target.value];if(t){talk(t);cheer()}}});
 
-/* ---------- send: AJAX to Formspree, cat reacts ---------- */
+/* ---------- send: AJAX to Formspree, cat reacts. This is the ONLY submit handler for the form: a second one means
+   every enquiry is sent twice. Mo is aria-hidden, so the button itself also says how it went. ---------- */
+var sendBtn=form.querySelector(".contact-submit"),sendLabel=sendBtn.textContent;
+function btnSay(t,ms,lock){sendBtn.textContent=t;sendBtn.disabled=!!lock;if(ms)setTimeout(function(){sendBtn.textContent=sendLabel;sendBtn.disabled=false},ms)}
 var invT=0;form.addEventListener("invalid",function(e){var n=performance.now();if(n-invT<500)return;invT=n;hush=0;talk(Q.invalid,2600);hush=n+2400;go(perch(e.target),"sit")},true);
 form.addEventListener("submit",function(e){e.preventDefault();poke();
  if(!form.checkValidity()){form.reportValidity();return}
  if(/YOUR_FORM_ID/.test(form.action)){talk(Q.notWired,4200);return}
- var btn=form.querySelector(".contact-submit"),old=btn.textContent;btn.disabled=true;btn.textContent="Sending…";
- fetch(form.action,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;form.reset();btn.textContent="Sent ✓";backflip();talk(Q.sent,4600);setTimeout(function(){btn.textContent=old;btn.disabled=false},4000)})
- .catch(function(){btn.textContent=old;btn.disabled=false;talk(Q.fail,4200)})});
+ btnSay("Sending…",0,true);
+ fetch(form.action,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;form.reset();btnSay("Sent, we’ll reply within 48h ✓",4000,true);backflip();talk(Q.sent,4600)})
+ .catch(function(){btnSay("Something went wrong, email us directly",0,false);talk(Q.fail,4200)})});
 
 /* ---------- click / tap / pet ---------- */
 var ac=null;function mrrp(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type="triangle";f.type="lowpass";f.frequency.value=1400;
@@ -175,7 +184,7 @@ function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;var t=now/1000;
   P.laptop.setAttribute("opacity",k.lap);T(P.laptop,"translate(0 "+(1-k.lap)*8+")");
   var lift=k.lap*20;T(P.pl,"translate(0 "+(-lift-(typeSide?pawUp:0))+")");T(P.pr,"translate(0 "+(-lift-(typeSide?0:pawUp))+")");
   T(P.tag,"rotate("+(Math.sin(t*3)*6+k.lean*.8)+" 50 61)");
-  mo.style.transform="translate3d("+x+"px,"+y+"px,0)"}
+  fitSay(s.w);mo.style.transform="translate3d("+x+"px,"+y+"px,0)"}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 addEventListener("resize",function(){if(!arrived)return;var p=focusEl?perch(focusEl):homeSpot();x=tx=p.x;y=ty=p.y;vx=vy=0});

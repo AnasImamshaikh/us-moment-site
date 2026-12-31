@@ -19,8 +19,13 @@
   var reelBy={};if(typeof REELS!=="undefined")REELS.forEach(function(r){reelBy[r.code]=r});
   var reels=((typeof CASE_REELS!=="undefined"&&CASE_REELS[c.slug])||[]).map(function(k){return reelBy[k]}).filter(Boolean).slice(0,3);
   var play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
-  var work;
-  if(reels.length){
+  var work,yt=reels.length&&reels[0].kind==="youtube";
+  if(yt){
+    /* landscape YouTube videos (ISL): first one large, the rest side by side; each opens on YouTube */
+    work='<div class="cs-vids">'+reels.map(function(r){
+      return'<a class="cs-vid" href="'+r.url+'"'+ext+'><span class="cs-vid-media"><img src="'+r.poster+'" alt="" decoding="async"><span class="cs-vid-play">'+play+'</span></span><span class="cs-vid-t">'+esc(r.title||c.name)+' <i aria-hidden="true">↗</i></span></a>';
+    }).join("")+'</div>';
+  }else if(reels.length){
     var mid=Math.floor((reels.length-1)/2);
     work='<div class="cs-reels n'+reels.length+'">'+reels.map(function(r,i){
       return'<figure class="cs-reel s'+i+(i===mid?' big':'')+'"><div class="cs-reel-media"><img src="'+r.poster+'" alt="'+esc(c.name)+' '+(r.kind==="reel"?"reel":"post")+'" loading="lazy" decoding="async">'+
@@ -46,7 +51,7 @@
   var same=function(a,b){var x=num(a),y=num(b);return String(a)===String(b)||(x&&y&&Math.abs(x-y)/Math.max(x,y)<.02)};
   if(c.stat&&!results.some(function(r){return r.s.some(function(x){return same(x.v,c.stat.v)})})){if(results.length)results[0]={p:results[0].p,s:[c.stat].concat(results[0].s)};else results=[{p:"Highlights",s:[c.stat]}]}
   var resHTML=results.length?'<section class="cs-sec cs-results"><h2>Results by platform</h2>'+results.map(function(r){return'<h3 class="cs-plat">'+esc(r.p)+'</h3><div class="cs-boxes">'+r.s.map(box).join("")+'</div>'}).join("")+'</section>':'';
-  var linksHTML=moreLinks.length?'<section class="cs-sec"><h3 class="cs-plat">More on the feed</h3><div class="cs-links">'+moreLinks.map(function(u,i){return'<a class="cs-link" href="'+u+'"'+ext+'><span class="cs-link-n">'+String(i+1).padStart(2,"0")+'</span>'+(u.indexOf("/p/")>-1?"Post":"Reel")+' ↗</a>'}).join("")+'</div></section>':'';
+  var linksHTML=(moreLinks.length||c.page)?'<section class="cs-sec"><h3 class="cs-plat">More on the feed</h3><div class="cs-links">'+moreLinks.map(function(u,i){return'<a class="cs-link" href="'+u+'"'+ext+'><span class="cs-link-n">'+String(i+1).padStart(2,"0")+'</span>'+(u.indexOf("/p/")>-1?"Post":"Reel")+' ↗</a>'}).join("")+(c.page?'<a class="cs-link cs-link-page" href="'+c.page.url+'"'+ext+'>'+esc(c.page.label)+' ↗</a>':'')+'</div></section>':'';
 
   root.innerHTML=
     '<header class="cs-head"><div class="cs-head-in">'+
@@ -96,7 +101,7 @@
 
   if(window.gsap&&!reducedMotion){
     gsap.fromTo(".cs-head-in>*",{opacity:0,y:24},{opacity:1,y:0,duration:.8,stagger:.08,ease:"power3.out",delay:.1});
-    gsap.fromTo(".cs-reels,.cs-mark",{opacity:0,y:30},{opacity:1,y:0,duration:.8,stagger:.08,ease:"power3.out",delay:.25});
+    gsap.fromTo(".cs-reels,.cs-vids,.cs-mark",{opacity:0,y:30},{opacity:1,y:0,duration:.8,stagger:.08,ease:"power3.out",delay:.25});
     if(window.ScrollTrigger)gsap.utils.toArray(".cs-sec,.cs-next").forEach(function(el){
       gsap.fromTo(el,{opacity:0,y:24},{opacity:1,y:0,duration:.7,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}});
     });

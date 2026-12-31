@@ -1,3 +1,5 @@
+/* PARKED, NOT LOADED (Dec 31 2026): Anas wants to come back to these with something better. Home uses js/hero-reels.js only.
+   To try them again: put back the three.js importmap + module script in index.html and usmHeroReels.show/hide (see git). */
 /* Home hero: interactive reel phone (Nov 2026). The phone is formed while the cursor is near it and the hero is in
    view; move away or scroll down and it comes apart. Four renders to compare (demo pill bottom-left, ?phone=1|2|3|4):
      1 Dust     ~50k GPU particles; the reel is painted onto the screen as a dense dot grid (vertex texture fetch)

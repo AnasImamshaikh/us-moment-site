@@ -1,8 +1,8 @@
-/* Home hero render 4 "Reels" (Nov 18 2026): a phone in the hero playing our top 15 reels like the Instagram Reels feed.
+/* Home hero phone, "Reels" (Nov 18 2026): a phone in the hero playing our top 15 reels like the Instagram Reels feed.
    Swipe / drag up or down (or the arrows beside it on desktop, or the arrow keys when it has focus). Autoplays and moves on
    to the next reel when one ends. Tap = sound on/off, double-tap = like (heart burst), press and hold = pause.
    Only 3 slides exist (previous / current / next) and they rotate, so the feed loops forever and only 3 videos load.
-   Mounted by js/hero-phone.js when the demo pill is on "4 Reels": window.usmHeroReels.show(box) / .hide().
+   Mounts itself into .hero-phone, right before the headline.
    Clips: assets/hero-reels/<id>.mp4 (576x1024, 8s, with sound, cut from _media/reels). The 5 reels with no original on
    disk fall back to assets/work-reels/<id>.mp4 (480x854, 6s, silent) until better files arrive. */
 (function(){
@@ -38,6 +38,9 @@
     down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
   };
   var css=`
+.hero-phone{position:absolute;z-index:1;left:55%;right:1%;top:12%;bottom:130px;pointer-events:none}
+#top #heroTitle,#top .hero-stats,#top .hero-sub{position:relative;z-index:2}
+@media (max-width:1199px){.hero-phone{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:min(120vw,540px);margin:-.5rem calc(var(--gutter) * -1) .5rem}}
 .hr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,18px);pointer-events:none;perspective:1400px;container-type:size}
 @media (min-width:1200px){.hr{justify-content:flex-end;padding-right:clamp(1rem,3vw,3.5rem)}}
 .hr[hidden]{display:none}
@@ -64,8 +67,8 @@
 @keyframes hrSpin{to{transform:rotate(360deg)}}
 .hr-meta{position:absolute;left:2.2cqh;right:9cqh;bottom:3.4cqh;text-shadow:0 1px 4px #0009}
 .hr-user{display:flex;align-items:center;gap:1.2cqh;margin-bottom:1.1cqh}
-.hr-av{flex:none;width:4.2cqh;height:4.2cqh;border-radius:50%;background:#131a5e;display:grid;place-items:center;color:#f3f1e8;box-shadow:0 0 0 .3cqh #d7ff3d}
-.hr-av .logo-img{height:.85cqh}
+.hr-av{flex:none;width:4.2cqh;height:4.2cqh;border-radius:50%;background:#0046fd;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 .3cqh #d7ff3d}
+.hr-av .logo-img{width:64%;height:auto}
 .hr-user b{font-weight:600;font-size:2.1cqh}
 .hr-follow{padding:.45cqh 1.4cqh;border:1px solid #ffffffcc;border-radius:1cqh;color:#fff;font-size:1.8cqh;font-weight:600;text-decoration:none;text-shadow:none;pointer-events:auto}
 .hr-follow:hover{background:#fff;color:#000}
@@ -203,8 +206,8 @@
     if(inView&&!hold&&!drag&&!busy&&now-stall>9000){stall=now;go(1)}
     if(fine&&!reduced){tx+=(-my*6-tx)*.06;ty+=(mx*9-ty)*.06;phone.style.setProperty("--tx",tx.toFixed(2)+"deg");phone.style.setProperty("--ty",ty.toFixed(2)+"deg")}
   }
-  window.usmHeroReels={
-    show:function(b){box=b;if(!root)mount();root.hidden=false;on=true;place(0,0);playCur();setTimeout(showHint,1400)},
-    hide:function(){on=false;if(!root)return;root.hidden=true;slots.forEach(function(s){s.v.pause()})}
-  };
+  // The only hero phone since Dec 31 2026 (Dust, Tiles and Dissolve are parked in js/hero-phone.js, not loaded).
+  var hero=document.getElementById("top"),title=document.getElementById("heroTitle");if(!hero||!title)return;
+  box=document.createElement("div");box.className="hero-phone";hero.insertBefore(box,title);
+  mount();root.hidden=false;on=true;place(0,0);playCur();setTimeout(showHint,1400);
 })();

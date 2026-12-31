@@ -225,3 +225,20 @@
 .mc-t b{display:inline;padding:0 .1em;background:linear-gradient(var(--flash),var(--flash)) 0 88%/0% 42% no-repeat;transition:background-size .55s var(--ease-out)}
 .ab-rows .mc:hover .mc-t b,.ab-rows .mc:focus-visible .mc-t b,.mc.sel .mc-t b{background-size:100% 42%}
 @media (prefers-reduced-motion:reduce){.mc,.mc-t b{transition:none}}
+/* One-liners (client's doc, Dec 2026): under the founders' names; on a crew photo when hovered, focused or tapped */
+.fx-name q{display:block;margin-top:.55rem;max-width:30ch;font-family:var(--f-display);font-style:italic;font-size:clamp(.95rem,.85rem + .4vw,1.3rem);line-height:1.3;color:var(--flash);quotes:none}
+.mc-img{position:relative;overflow:hidden}
+.mc-q{position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--flash);color:var(--ink);font:600 1.35rem/1 var(--f-display);padding-top:.42em;transition:opacity .25s}
+.mc-say{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .8rem .75rem;background:linear-gradient(0deg,#0b0f3df2 35%,#0b0f3dc7 68%,transparent);color:var(--paper);font-family:var(--f-display);font-style:italic;font-size:clamp(.78rem,.7rem + .25vw,.95rem);line-height:1.28;quotes:none;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .45s var(--ease-out)}
+.ab-rows .mc:hover .mc-say,.ab-rows .mc:focus-visible .mc-say,.mc.sel .mc-say{opacity:1;transform:none}
+.ab-rows .mc:hover .mc-q,.ab-rows .mc:focus-visible .mc-q,.mc.sel .mc-q{opacity:0}
+@media (prefers-reduced-motion:reduce){.mc-say,.mc-q{transition:none}}
+/* Secret toast: fully hidden until it has something to say (an empty lime blob used to peek out at the bottom) */
+.ab-toast{opacity:0;transform:translate(-50%,calc(100% + 2.4rem));transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.ab-toast.show{opacity:1}
+/* Badge moved from the middle of the hero to the top-right corner (client, Dec 2026) */
+.ab-hero-top{align-items:flex-start;flex-wrap:nowrap}
+.ab-hero-top .ab-badge{margin:-.4rem 0 -6.5rem}
+@media (max-width:760px){.ab-hero-top .ab-badge{width:78px;margin:-1rem -.3rem -4.6rem}.ab-hero-top .ab-badge span{font-size:1.8rem}}
+.fx-name q{white-space:pre-line;max-width:none}
+@media (max-width:360px){.mc-say{font-size:.68rem;padding:1.6rem .6rem .55rem}.mc:has(.ab-bubble) .mc-say{opacity:0}}

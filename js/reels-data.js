@@ -5,6 +5,12 @@
    - likes: like count captured from Instagram when the reel was downloaded
    To add a reel: add a line here, drop <code>.jpg / <code>.mp4 into assets/reels/. */
 const REELS=[
+{"code":"DgUuh7QI4BA","brand":"house-of-govinda","kind":"reel","url":"https://www.instagram.com/reel/DgUuh7QI4BA/","poster":"assets/reels/DgUuh7QI4BA.jpg"},
+{"code":"DfXC6IBOmiy","brand":"house-of-govinda","kind":"reel","url":"https://www.instagram.com/reel/DfXC6IBOmiy/","poster":"assets/reels/DfXC6IBOmiy.jpg"},
+{"code":"Dfhh2PCOqWn","brand":"house-of-govinda","kind":"reel","url":"https://www.instagram.com/reel/Dfhh2PCOqWn/","poster":"assets/reels/Dfhh2PCOqWn.jpg"},
+{"code":"Po-g2IVuNnA","brand":"isl","kind":"youtube","title":"Last-minute drama","url":"https://youtu.be/Po-g2IVuNnA","poster":"assets/reels/Po-g2IVuNnA.jpg"},
+{"code":"FLpRej2jlDQ","brand":"isl","kind":"youtube","title":"Best long-range goals","url":"https://youtu.be/FLpRej2jlDQ","poster":"https://i.ytimg.com/vi/FLpRej2jlDQ/maxresdefault.jpg"},
+{"code":"yZbAQucqiWE","brand":"isl","kind":"youtube","title":"Best team goals","url":"https://youtu.be/yZbAQucqiWE","poster":"https://i.ytimg.com/vi/yZbAQucqiWE/maxresdefault.jpg"},
 {"code":"DPyrBfiDQQ6","brand":"olly-fest","kind":"reel","url":"https://www.instagram.com/reel/DPyrBfiDQQ6/","poster":"assets/reels/DPyrBfiDQQ6.jpg","video":"assets/reels/DPyrBfiDQQ6.mp4"},
 {"code":"DO8W-25Ca5o","brand":"olly-fest","kind":"reel","url":"https://www.instagram.com/reel/DO8W-25Ca5o/","poster":"assets/reels/DO8W-25Ca5o.jpg","video":"assets/reels/DO8W-25Ca5o.mp4"},
 {"code":"DXoblCjCJPt","brand":"bar-bank","kind":"reel","url":"https://www.instagram.com/reel/DXoblCjCJPt/","poster":"assets/reels/DXoblCjCJPt.jpg","video":"assets/reels/DXoblCjCJPt.mp4"},

@@ -17,8 +17,8 @@
 ## 2. How to run / preview
 - Open the project folder in **VS Code** and use the **Live Server** extension ("Go Live").
   Edit a file, save, and **reload the browser** to see changes.
-- **Needs internet:** GSAP is loaded from cdnjs. If it's blocked, the preloader and reveal
-  animations may not clear (the page can look blank) — that's an environment issue, not a bug.
+- **GSAP is local** (`js/vendor/`, 3.12.5, since Dec 2026), so the site no longer needs cdnjs. Fonts still come from
+  Google. If scripts fail anyway, the "Intro failsafe" rules in base.css clear the preloader.
 - **Test at phone widths (320–440px).** Most visitors are on mobile — this is a hard requirement.
 
 ## 3. Tech stack & file structure
@@ -360,6 +360,49 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   motion: plain fade. `preview-loader.html` (options A-D) is now obsolete. **Palette demo removed** from index.html
   (the 2 tags); `js/palette-preview.js` + `css/palette-preview.css` are unused and can be deleted.
 
+- ✅ **Intro no longer waits for images (Dec 31 2026, launch blocker 1).** The loader used to start on window `load`, so
+  phones sat on the logo until every image arrived. The "Intro start" block at the end of base.js now starts it at once:
+  liquid fill 1.9s → 1.05s (`LOAD` in `usmLoader`), about 2s in total, 3.5s at most. On the home page it also waits for
+  home.js, because that splits the headline into letters (starting earlier would leave the letters hidden). Later pages
+  in a session skip straight in once the fonts are ready. Failsafe: no `.js-on` on `<html>` within 5s, or no JavaScript,
+  and CSS clears the overlay. Measured first visit on a simulated phone: 10 Mbps 13.7s → 4.2s, slow 4G 40s+ → 6.9s.
+
+- ✅ **Contact form sends once (Dec 31 2026, launch blocker 2).** home.js and cat.js both had a submit handler, so each
+  enquiry would have been sent twice. Only the one in `js/cat.js` is left; do not add another. The button shows "Sent,
+  we'll reply within 48h ✓" or "Something went wrong, email us directly", because Mo is hidden from screen readers.
+  Still waiting for the real Formspree id in `index.html`.
+
+- ✅ **Share images (Dec 31 2026, launch blocker 3, Anas picked option B "Profile grid").** 1200x630 cards in
+  `assets/share/` for home, work, services, about and case, with og:image / twitter:image on each page. `og:url` is now
+  each page's own address (it was the homepage everywhere, which can make every page show the homepage card);
+  `case.html` has none because its address depends on `?b=`. All case studies share one card until each has its own page.
+  Image links use https://usmoment.in, so previews only work once that domain serves this site. If a card changes, give
+  the file a new name, because apps and `_headers` keep old images.
+
+- ✅ **Team changes (Dec 31 2026, from the client's "UM website" doc: Copy changes + Team tabs, HOG/ISL PDF, WhatsApp).**
+  Where the doc gave options, one was picked; the others are still in the doc, swap on request. **Home:** hero "Your brand's
+  *main character* moment starts here." (3 lines, 6vw from 1200px so it clears the phone; letters land in ~2.3s via
+  `stagger:{amount:1.2}`), "We could tell you we're good, but where's the fun in that?", "Ready to make some heads turn?",
+  What we do = real logo + exact handle @usmoment.in on page and story. **Services:** new headline with the line under it
+  ("One team..." removed), "Our many superpowers.", 4 service cards, new process copy. **About:** new intro line,
+  "Mumbai, IN / Social-first" text removed and the spinning badge moved to the top-right corner, one-liners (`say` in
+  about.js; missing for Zainab, Jyoti, Edwin, Rushabh and anyone else not in the doc), Jyoti = Account Lead.
+  **Work:** `house-of-govinda` + `isl` added (posters from the PDF, no clips yet; ISL uses `kind:"youtube"` and a 16:9
+  layout `.cs-vids`, two thumbnails load from i.ytimg.com), order in `WORK_TOP` = new work (HOG, ISL, Bhuvan Bam = the
+  client's "bb", coming soon until Zainab sends the write-up + reels), complete brands, no-reel
+  cases, coming soon. `page:{url,label}` on a case adds the brand's page under "More on the feed" (CEAT so far).
+- ✅ **Visible glitches (Dec 31 2026, launch blocker 4).** Empty lime toast on About hidden until used; hero numbers stop
+  before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
+  `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
+- ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
+  now `20261231f`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+- ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
+  the handle links to that page.
+- ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
+  loaded; Anas wants something better there later), so Home no longer loads three.js. `js/hero-reels.js` mounts itself.
+- ✅ **Headline switcher (Dec 31 2026, Anas wants to keep it, do not remove).** `js/hero-headline.js`: pill bottom-left or
+  `?headline=1|2|3|4` = Great story / Content help / Main character (default) / Unforgettable. The "villain arcs" line only
+  shows with 3. Still to settle: whether visitors should see the pill once the site is live.
 - 🧪 **Home hero: particle phone (Nov 18 2026, founders picked preview 6, reversed).** `js/hero-phone.js` (index only,
   three@0.160.0 module via importmap). Phone sits in the right of the original hero (left 62%,
   right 2%, top 16%, bottom 10%; below 1200px it stacks above the headline). Phone is FORMED while the cursor is near

@@ -83,3 +83,9 @@ Originals downloaded from Instagram (Instagram Downloader Pro). Web versions liv
 | candid | DY2B_X1InQd | `_media/reels/candid/DY2B_X1InQd.mp4` | https://www.instagram.com/reel/DY2B_X1InQd/ |
 | candid | DXOVFdRCErK | `_media/reels/candid/DXOVFdRCErK.mp4` | https://www.instagram.com/reel/DXOVFdRCErK/ |
 | candid | DXLlqMrCNXy | `_media/reels/candid/DXLlqMrCNXy.mp4` | https://www.instagram.com/reel/DXLlqMrCNXy/ |
+| house-of-govinda | Dfhh2PCOqWn | none yet, still picture from the client PDF | https://www.instagram.com/reel/Dfhh2PCOqWn/ |
+| house-of-govinda | DgUuh7QI4BA | none yet, still picture from the client PDF | https://www.instagram.com/reel/DgUuh7QI4BA/ |
+| house-of-govinda | DfXC6IBOmiy | none yet, still picture from the client PDF | https://www.instagram.com/reel/DfXC6IBOmiy/ |
+| isl | Po-g2IVuNnA | none yet, still picture from the client PDF | https://youtu.be/Po-g2IVuNnA |
+| isl | FLpRej2jlDQ | none yet, thumbnail loads from i.ytimg.com | https://youtu.be/FLpRej2jlDQ |
+| isl | yZbAQucqiWE | none yet, thumbnail loads from i.ytimg.com | https://youtu.be/yZbAQucqiWE |
