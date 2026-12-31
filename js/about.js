@@ -9,8 +9,8 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
   var G=window.gsap,ST=window.ScrollTrigger,$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
   var esc=function(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
 
-  /* ---------- secrets (4) ---------- */
-  var found={},TOTAL=4,toastEl=$("#abToast"),tt;
+  /* ---------- secrets (founders, 8 crew members, the party) ---------- */
+  var found={},TOTAL=10,toastEl=$("#abToast"),tt;
   try{found=JSON.parse(sessionStorage.getItem("um-secrets")||"{}")}catch(e){}
   function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("show")},2600)}
   function secret(id,label){if(found[id]){return}found[id]=1;try{sessionStorage.setItem("um-secrets",JSON.stringify(found))}catch(e){}
@@ -90,7 +90,13 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
   /* ---------- crew: two moving rows; hover/tap grows a face + highlights the name ---------- */
   var EGG={
     "Jyoti Adnani":{type:"coffee",lines:["Oh, you clicked me. Bold.","Kali coffee. No sugar. Like my feedback.","Sarcasm? Never heard of it.","Diva #1, obviously."]},
-    "Zaheen":{type:"think",lines:["Hmm. Is this a leave request?","Thinking about your appraisal…","Noted. Filed. Still thinking.","Let me get back to you on that."]}
+    "Zaheen":{type:"think",lines:["Hmm. Is this a leave request?","Thinking about your appraisal…","Noted. Filed. Still thinking.","Let me get back to you on that."]},
+    "Yashashvi Chauhan":{type:"dialogue",id:"yashashvi",label:"Dialogue complete",lines:["Teri zubaan bohot chalti hai…","Surya!"]},
+    "Aryan":{type:"cut",id:"aryan",label:"Clean edit",lines:["Smooth cut."]},
+    "Avilika Dhara":{type:"puzzle",id:"avilika",label:"Puzzle solved"},
+    "Aesha Khan":{type:"wheel",id:"aesha",label:"On a roll",lines:["Wheel-y busy."]},
+    "Namra Shaikh":{type:"lift",id:"namra",label:"Heavy lifting",lines:["One more rep. One more client call."]},
+    "Deepakshi Lakhanii":{type:"clock",id:"deepakshi",label:"Right on time",lines:["Clocked it."]}
   };
   function card(c,dup){return'<button class="mc" type="button" data-n="'+esc(c.n)+'" data-r="'+esc(c.r)+'"'+(dup?' tabindex="-1" aria-hidden="true"':'')+'><span class="mc-img" style="background-image:url(\''+c.photo+'\')">'+(c.say?'<i class="mc-q" aria-hidden="true">“</i><q class="mc-say">'+esc(c.say)+'</q>':'')+'</span><span class="mc-t"><b>'+esc(c.n)+'</b><span>'+esc(c.r)+'</span></span></button>'}
   var rows=$("#abRows"),stage=$(".ab-stage");
@@ -103,9 +109,37 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
     m.addEventListener("focus",function(){showName(m.dataset.n,m.dataset.r)});
     m.addEventListener("mouseleave",clearName);m.addEventListener("blur",clearName);
   });
+  /* The six crew effects. Each is one <span class="mc-fx"> that takes itself away again; styles are at the end of about.css */
+  function fx(m,cls,html,ms,host){var o=m.querySelector(".mc-fx");if(o)o.remove();clearTimeout(m._fx);clearTimeout(m._fl);
+    var b=m.querySelector(".ab-bubble");if(b)b.remove();
+    var f=document.createElement("span");f.className="mc-fx fx-"+cls;f.setAttribute("aria-hidden","true");f.innerHTML=html;(host||m).appendChild(f);m._fx=setTimeout(function(){f.remove()},ms);return f}
+  var ART={
+    wheel:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#131a5e"/><circle cx="32" cy="32" r="29" fill="none" stroke="#f3f1e8" stroke-width="2" stroke-dasharray="5 6"/><circle cx="32" cy="32" r="20" fill="#f3f1e8"/><g stroke="#3245f5" stroke-width="5" stroke-linecap="round"><path d="M32 17v30M19 24.5l26 15M19 39.5l26-15"/></g><circle cx="32" cy="32" r="5" fill="#d7ff3d"/></svg>',
+    lift:'<svg viewBox="0 0 120 40"><path d="M10 20h100" stroke="#f3f1e8" stroke-width="5" stroke-linecap="round"/><g stroke="#131a5e" stroke-width="2"><rect x="16" y="3" width="12" height="34" rx="4" fill="#d7ff3d"/><rect x="30" y="8" width="8" height="24" rx="3" fill="#ff59c4"/><rect x="92" y="3" width="12" height="34" rx="4" fill="#d7ff3d"/><rect x="82" y="8" width="8" height="24" rx="3" fill="#ff59c4"/></g></svg>',
+    clock:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#f3f1e8" stroke="#131a5e" stroke-width="4"/><path d="M32 9v5M32 50v5M9 32h5M50 32h5" stroke="#131a5e" stroke-width="3" stroke-linecap="round"/><path class="h" d="M32 32V21" stroke="#3245f5" stroke-width="5" stroke-linecap="round"/><path class="m" d="M32 32V14" stroke="#131a5e" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="3.5" fill="#ff59c4"/></svg>'
+  };
+  function crewFx(m,e){
+    var img=m.querySelector(".mc-img"),pic=img.style.backgroundImage,won=function(){secret(e.id,e.label)};
+    var say=function(ms,cls){m._fl=setTimeout(function(){bubble(img,esc(e.lines[0]),cls||"",3000);won()},reduced?0:ms)};
+    if(e.type==="dialogue"){ // the first tap starts the line, a second tap while it shows finishes it
+      if(img.querySelector(".ab-bubble.ask")){fx(m,"word","<b>"+esc(e.lines[1])+"</b>",3000,img);won()}
+      else{var o=m.querySelector(".mc-fx");if(o)o.remove();bubble(img,esc(e.lines[0])+"<small>Tap again</small>","ask up",4600)}
+    }else if(e.type==="cut"){
+      if(!reduced){var c=fx(m,"cut",'<i></i><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 62L100 38"/></svg>',2500,img);$$("i",c).forEach(function(x){x.style.backgroundImage=pic})}
+      say(1250,"up");
+    }else if(e.type==="puzzle"){
+      if(reduced){won();return}
+      var P=[4,8,3,6,1,7,0,5,2],p=fx(m,"puzzle",P.map(function(){return"<i></i>"}).join(""),3300,img);
+      $$("i",p).forEach(function(t,i){var x=i%3,y=(i/3)|0,to=P[i],away="translate("+(to%3-x)*100+"%,"+(((to/3)|0)-y)*100+"%)",back=.36+to*.05;
+        t.style.cssText="left:"+x*100/3+"%;top:"+y*100/3+"%;background-position:"+x*50+"% "+y*50+"%";t.style.backgroundImage=pic;
+        t.animate([{transform:"none",easing:"cubic-bezier(.6,0,.2,1)"},{transform:away,offset:.17},{transform:away,offset:back,easing:"cubic-bezier(.34,1.3,.64,1)"},{transform:"none",offset:back+.17},{transform:"none"}],{duration:3300,fill:"both"})});
+      m._fl=setTimeout(won,3000);
+    }else{fx(m,e.type,ART[e.type],{wheel:reduced?3000:1900,lift:3900,clock:4300}[e.type],e.type==="lift"?m:img);say({wheel:1350,lift:350,clock:1500}[e.type])}
+  }
   function eggs(scope){$$(".mc",scope).forEach(function(m){m.addEventListener("click",function(){
     if(!fine){$$(".mc.sel").forEach(function(x){x.classList.remove("sel")});m.classList.add("sel");showName(m.dataset.n,m.dataset.r);var row=m.closest(".ab-row");$$(".ab-row").forEach(function(r){r.classList.toggle("hold",r===row)})}
     var e=EGG[m.dataset.n];if(!e)return;
+    if(e.id)crewFx(m,e);else{
     m._i=(m._i||0);var line=e.lines[m._i++%e.lines.length];
     if(e.type==="coffee"){
       if(!m.querySelector(".steam")){var s=document.createElement("span");s.className="steam";s.innerHTML="<i></i><i></i><i></i>";m.appendChild(s);var cr=document.createElement("span");cr.className="crown";cr.textContent="👑";m.appendChild(cr);setTimeout(function(){s.remove();cr.remove()},4600)}
@@ -113,7 +147,7 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
     }else{
       var b2=bubble(m.querySelector(".mc-img"),'<span class="dots"><i></i><i></i><i></i></span>',"think",4600);
       setTimeout(function(){if(b2.isConnected)b2.textContent="💭 "+line},900);secret("zaheen","The thinker");
-    }
+    }}
     var row2=m.closest(".ab-row");if(row2){row2.classList.add("hold");clearTimeout(row2._h);row2._h=setTimeout(function(){row2.classList.remove("hold")},4600)}
   })})}
   eggs(rows);

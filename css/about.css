@@ -254,3 +254,35 @@
 .ab-toast{z-index:310;white-space:normal;width:max-content;max-width:calc(100vw - 2rem);box-sizing:border-box;text-align:center;line-height:1.5}
 @media (max-width:480px){.ab-toast{border-radius:20px}}
 @media (max-width:360px){.mc .ab-bubble{font-size:.66rem;padding:.55em .8em;line-height:1.3;border-radius:12px}.fx3d .ab-bubble{font-size:.84rem;padding:.7em 1em}.fx3d.dad .fx-stamp{top:47%}}
+/* ---------- crew easter eggs, part 2 (Dec 31 2026): Yashashvi, Aryan, Avilika, Aesha, Namra, Deepakshi ---------- */
+.mc-fx{position:absolute;pointer-events:none;z-index:3}.mc-fx svg{display:block;width:100%;height:auto;overflow:visible}
+.mc:has(.mc-fx) .mc-say,.mc:has(.mc-fx) .mc-q{opacity:0!important}
+.mc .ab-bubble{z-index:5}.mc .ab-bubble small{display:block;margin-top:.35em;font:500 .74em/1.3 var(--f-mono);color:var(--flash)}
+.mc .ab-bubble.up{top:8px;bottom:auto;transform-origin:24% 100%}.mc .ab-bubble.up:after{top:auto;bottom:-7px}
+.ab-bubble:after{z-index:-1}/* the pointer stays behind the words */
+@media (max-width:480px){.mc .ab-bubble.ask{font-size:.74rem;line-height:1.3;padding:.55em .85em}}
+/* Yashashvi: the last word of the dialogue lands like a stamp */
+.mc-fx.fx-word{left:0;right:0;top:auto;bottom:9%;margin:0;text-align:center}
+.mc-fx.fx-word b{display:inline-block;padding:.12em .5em .16em;border:2px solid var(--flash);border-radius:10px;background:var(--ink);color:var(--flash);font:italic 600 clamp(1.45rem,1.1rem + 1.1vw,2.2rem)/1.15 var(--f-display);transform:rotate(-7deg);animation:mcStamp .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes mcStamp{from{opacity:0;transform:rotate(9deg) scale(2.6)}}
+/* Aryan: the photo is cut in two, slides apart and joins again */
+.fx-cut{inset:0;background:var(--ink)}
+.fx-cut i{position:absolute;inset:0;background:center 20%/cover no-repeat;clip-path:polygon(0 0,100% 0,100% 38.3%,0 62.3%);--x:7%;--y:-6%;animation:mcCut 2.5s both}
+.fx-cut i+i{clip-path:polygon(0 61.7%,100% 37.7%,100% 100%,0 100%);--x:-7%;--y:6%}
+.fx-cut svg{position:absolute;inset:0;height:100%}.fx-cut path{fill:none;stroke:var(--flash);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:420;animation:mcSlash 2.5s both}
+@keyframes mcCut{0%,14%{transform:none;animation-timing-function:cubic-bezier(.2,.9,.3,1)}30%,58%{transform:translate(var(--x),var(--y));animation-timing-function:cubic-bezier(.6,0,.2,1)}80%,100%{transform:none}}
+@keyframes mcSlash{0%{stroke-dashoffset:420}14%{stroke-dashoffset:0;opacity:1}58%{opacity:1}76%,100%{opacity:0}}
+/* Avilika: a 3x3 puzzle that solves itself (the moves are set in about.js) */
+.fx-puzzle{inset:0;background:var(--ink)}
+.fx-puzzle i{position:absolute;width:33.4%;height:33.4%;background-size:300% 300%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #f3f1e866}
+/* Aesha: a wheel rolls past. Namra: three overhead reps. Deepakshi: the clock spins and stops */
+.fx-wheel{left:0;bottom:5%;width:38%;animation:mcRoll 1.8s cubic-bezier(.45,.1,.55,.9) both}.fx-wheel svg{animation:mcSpin 1.8s cubic-bezier(.45,.1,.55,.9) both}
+@keyframes mcRoll{from{transform:translateX(-110%)}to{transform:translateX(275%)}}@keyframes mcSpin{to{transform:rotate(441deg)}}
+.fx-lift{left:19%;right:19%;top:4px;animation:mcLift 1.1s cubic-bezier(.45,0,.3,1) 3 both}
+@keyframes mcLift{0%,100%{transform:translateY(58%) rotate(-3deg)}45%,60%{transform:translateY(-14%) rotate(2deg)}}
+.fx-clock{right:6%;top:6%;width:31%;animation:mcRing .5s 1.45s both}
+.fx-clock path.h,.fx-clock path.m{transform-origin:32px 32px;animation:mcHand 1.5s cubic-bezier(.3,0,.2,1) both}.fx-clock path.m{--t:1080deg}.fx-clock path.h{--t:90deg}
+@keyframes mcHand{from{transform:none}to{transform:rotate(var(--t))}}
+@keyframes mcRing{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.12)}45%{transform:rotate(11deg) scale(1.12)}70%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.mc-fx,.mc-fx *{animation:none!important}.fx-wheel{left:6%;top:6%;bottom:auto;width:31%}}
+@media (max-width:360px){.mc .ab-bubble.ask{font-size:.62rem;padding:.45em .8em}}
