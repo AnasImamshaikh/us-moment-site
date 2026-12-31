@@ -544,3 +544,10 @@ before moving to Section 2 (Services / switchboard) and onward.
   (`.sv-top`), with "Hover over a service..." on its right (under it on phones). Gone: "What we do", "Everything your brand needs. Nothing lost in
   translation." and "From the first brainstorm to the final upload...". From 1001px up the eight rows share the screen height (end of
   services.css), so the whole list shows without scrolling.
+- 🧪 **Hero previews v2 (CLIENT DEMO ONLY, Dec 31 2026, Anas asked for more options beside the Reels phone).** `preview-hero.html?h=1|2|3|4`,
+  not linked from the site but on the preview link: a copy of index.html (made by a script) that loads `css/hero-lab.css` + `js/hero-lab.js`
+  instead of `js/hero-reels.js`. 1 Reels phone (what Home has), 2 Reel wall (tilted columns of reels drifting; hover or wait and one plays),
+  3 Reel ring (the 15 reels on a wheel: drag, swipe, arrows, moves on by itself), 4 Reels in the title (small playing reels set into the headline,
+  covers that trail the cursor on desktop, a swipe row on phones). 2 to 4 share a full-screen player (tap a reel). Learnt while building: play ONE
+  video at a time (two halve the frame rate), posters first, light clips from `assets/work-reels`. The copy goes stale when index.html changes.
+  **Once Anas picks one: build it into index.html, then delete preview-hero.html, css/hero-lab.css and js/hero-lab.js.**
