@@ -395,7 +395,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231t`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231u`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
@@ -517,3 +517,7 @@ before moving to Section 2 (Services / switchboard) and onward.
   only. The full loader plays once per session; later pages no longer flash the logo, it only shows if a page takes over a second.
 - ✅ **About easter eggs checked (Dec 31 2026).** All four work. Bubbles moved to the bottom of the card (faces and the crown stay visible),
   the secrets toast sits above the party and wraps on phones, Melvin's joke no longer quotes the league table (it had gone out of date).
+- ✅ **Blue flash on tap removed (Dec 31 2026, seen in Anas's Android recording).** Chrome on Android marks every tapped link or button in light
+  blue. Turned off once on `html` at the end of base.css (it inherits). Simulated phones never show it, only a real one does.
+- 🔗 **Preview link:** https://anasimamshaikh.github.io/us-moment-site/ is served from the `gh-pages` branch: a copy of the site files only (no
+  `_media`, no notes), hidden from search engines, without the Bhuvan Bam photo until it is cleared. Pushing to `main` does not update it.
