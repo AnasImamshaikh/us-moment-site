@@ -30,20 +30,19 @@
     work='<div class="cs-reels n'+reels.length+'">'+reels.map(function(r,i){
       return'<figure class="cs-reel s'+i+(i===mid?' big':'')+'"><div class="cs-reel-media"><img src="'+r.poster+'" alt="'+esc(c.name)+' '+(r.kind==="reel"?"reel":"post")+'" loading="lazy" decoding="async">'+
         (r.video?'<video data-src="'+r.video+'" muted playsinline loop preload="none"></video>':'')+
-        '<span class="cs-reel-top"><span class="ig-ava">'+ava+'</span>'+esc(c.name)+'</span>'+
-        '<a class="cs-reel-ig" href="'+r.url+'"'+ext+'>Watch on Instagram ↗</a></div></figure>';
+        '<span class="cs-reel-top"><span class="ig-ava">'+ava+'</span>'+esc(c.name)+'</span></div></figure>';
     }).join("")+'</div>';
   }else{
     var img=c.cover||c.poster;
     work=img?'<div class="cs-reels n1"><figure class="cs-reel"><div class="cs-reel-media"><img src="'+img+'" alt="'+esc(c.name)+' work"><span class="cs-reel-top"><span class="ig-ava">'+ava+'</span>'+esc(c.name)+'</span></div></figure></div>'
       :'<div class="cs-mark">'+(c.logo?'<img class="cs-mark-logo" src="assets/clients/logos/'+c.logo+'" alt="'+esc(c.name)+'">':'<span class="cs-mark-name">'+esc(c.name)+'</span>')+'</div>';
   }
-  var moreLinks=(c.links||[]).filter(function(u){return!reels.some(function(r){return u.indexOf(r.code)>-1})});
+  var ig=typeof CASE_IG!=="undefined"&&CASE_IG[c.slug];
 
   /* results: every number lives here (no separate headline-number box) */
   function box(s){
     var inner='<span class="cs-box-v">'+esc(s.v)+'</span><span class="cs-box-l">'+esc(s.l)+'</span>';
-    return s.link?'<a class="cs-box is-link" href="'+s.link+'"'+ext+'>'+inner+'<span class="cs-box-go">Watch ↗</span></a>':'<div class="cs-box">'+inner+'</div>';
+    return'<div class="cs-box">'+inner+'</div>';
   }
   var results=(c.results||[]).filter(function(r){return r.s&&r.s.length});
   // a headline number that isn't already in the results is added to them, so nothing is lost
@@ -51,7 +50,7 @@
   var same=function(a,b){var x=num(a),y=num(b);return String(a)===String(b)||(x&&y&&Math.abs(x-y)/Math.max(x,y)<.02)};
   if(c.stat&&!results.some(function(r){return r.s.some(function(x){return same(x.v,c.stat.v)})})){if(results.length)results[0]={p:results[0].p,s:[c.stat].concat(results[0].s)};else results=[{p:"Highlights",s:[c.stat]}]}
   var resHTML=results.length?'<section class="cs-sec cs-results"><h2>Results by platform</h2>'+results.map(function(r){return'<h3 class="cs-plat">'+esc(r.p)+'</h3><div class="cs-boxes">'+r.s.map(box).join("")+'</div>'}).join("")+'</section>':'';
-  var linksHTML=(moreLinks.length||c.page)?'<section class="cs-sec"><h3 class="cs-plat">More on the feed</h3><div class="cs-links">'+moreLinks.map(function(u,i){return'<a class="cs-link" href="'+u+'"'+ext+'><span class="cs-link-n">'+String(i+1).padStart(2,"0")+'</span>'+(u.indexOf("/p/")>-1?"Post":"Reel")+' ↗</a>'}).join("")+(c.page?'<a class="cs-link cs-link-page" href="'+c.page.url+'"'+ext+'>'+esc(c.page.label)+' ↗</a>':'')+'</div></section>':'';
+  var linksHTML=ig?'<section class="cs-sec"><h3 class="cs-plat">More on the feed</h3><div class="cs-links"><a class="cs-link cs-link-page" href="https://www.instagram.com/'+ig+'/"'+ext+' aria-label="'+esc(c.name)+' on Instagram">@'+ig+' ↗</a></div></section>':'';
 
   root.innerHTML=
     '<header class="cs-head"><div class="cs-head-in">'+
@@ -96,7 +95,7 @@
   figs.forEach(function(f){
     var m=f.querySelector(".cs-reel-media");
     if(hover){m.addEventListener("mouseenter",function(){grow(f);start(f)})}
-    m.addEventListener("click",function(e){if(e.target.closest(".cs-reel-ig"))return;grow(f);start(f)});
+    m.addEventListener("click",function(){grow(f);start(f)});
   });
 
   if(window.gsap&&!reducedMotion){

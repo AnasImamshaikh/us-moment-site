@@ -390,12 +390,13 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   **Work:** `house-of-govinda` + `isl` added (posters from the PDF, no clips yet; ISL uses `kind:"youtube"` and a 16:9
   layout `.cs-vids`, two thumbnails load from i.ytimg.com), order in `WORK_TOP` = new work (HOG, ISL, Bhuvan Bam = the
   client's "bb", coming soon until Zainab sends the write-up + reels), complete brands, no-reel
-  cases, coming soon. `page:{url,label}` on a case adds the brand's page under "More on the feed" (CEAT so far).
+  cases, coming soon. `CASE_IG` in work-data.js = each brand's Instagram page, the only link under "More on the feed"; case
+  pages no longer link to single reels (ISL still opens YouTube).
 - ✅ **Visible glitches (Dec 31 2026, launch blocker 4).** Empty lime toast on About hidden until used; hero numbers stop
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231g`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231r`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
@@ -505,3 +506,13 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
 Mobile headline is fixed — next, get it eyeballed on a real device/devtools at 320–420px to
 confirm. Then decide on the duplicate stats question, and finish the hero empty-space fill,
 before moving to Section 2 (Services / switchboard) and onward.
+
+- ✅ **Dec 31 2026, evening (Anas):** Home "What we do": the photos now fit the height beside the story, so the next section no longer
+  cuts them off (side-by-side layout only, end of `base.css`). Case studies: links to single reels are gone; each brand has one link to
+  its Instagram page (`CASE_IG`). ISL still opens its three YouTube videos because we have no files for them. Work page: a coming-soon
+  card can carry a photo (`photo:"..."` in `WORK_SOON`, 4:5). Wamiqa Gabbi uses our own campaign photo from the client deck. Bhuvan Bam
+  uses Sarkar's own photo from sarkar.store: **get the brand's OK or an original from the team before the site goes live.**
+- ✅ **Hamburger menu animation (Dec 31 2026, Anas).** CSS "Hamburger menu animation" at the end of base.css + the "Menu" block at the
+  end of base.js. Clicking an option makes the ✱ hop beside it, then the page opens (`HOP`, 440ms). Word size follows the window height so
+  the menu never needs scrolling. **No page-to-page transitions:** three were tried and Anas turned them down, animation belongs on the menu screen
+  only. The full loader plays once per session; later pages no longer flash the logo, it only shows if a page takes over a second.

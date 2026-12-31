@@ -46,8 +46,7 @@ const CASES=[
  made:"Funky content across Instagram, Meta and YouTube that breaks the stereotype that tyre brands can’t be fun, plus coverage of BAUMA in Delhi and EXCON in Bengaluru, their biggest events.",
  happened:"We grew their social media following from 9.8K to 20.09K, while also managing their international markets, including Europe, ANZ and the UK.",
  results:[{p:"Instagram, Meta & YouTube",s:[{l:"Views",v:"21.7M"},{l:"Followers",v:"20.09K"},{l:"Followers when we started",v:"9.8K"}]}],
- links:["https://www.instagram.com/reel/DaiQz4ATL69/","https://www.instagram.com/reel/DZz7XP1SJBu/","https://www.instagram.com/reel/Dd6nO-mTA-q/","https://www.instagram.com/reel/DY4ygKSzd7x/"],
- page:{url:"https://www.instagram.com/ceatspecialtyindia/",label:"@ceatspecialtyindia"}},
+ links:["https://www.instagram.com/reel/DaiQz4ATL69/","https://www.instagram.com/reel/DZz7XP1SJBu/","https://www.instagram.com/reel/Dd6nO-mTA-q/","https://www.instagram.com/reel/DY4ygKSzd7x/"]},
 
 {slug:"siciliana",name:"Siciliana",featured:true,logo:"siciliana.png",cover:"assets/campaigns/siciliana.jpg",video:"assets/work-reels/DaVKgn6uMlQ.mp4",poster:"assets/work-reels/DaVKgn6uMlQ.jpg",
  category:"Social Media Management",filters:["social","launch"],status:"Current",timeline:"Ongoing",
@@ -295,8 +294,35 @@ const WORK_SOON={
   "amazon-prime":{name:"Amazon Prime Video",logo:"amazon-prime.png",category:"Social & IPs",filters:["social"]},
   "mubi":{name:"MUBI",logo:"mubi.png",category:"Social & IPs",filters:["social"]},
   "so-positive":{name:"So Positive (So+)",logo:"so-positive.png",category:"Social Media",filters:["social"]},
-  "bhuvan-bam":{name:"Bhuvan Bam",category:"Creator Collabs",filters:["social"]},
-  "wamiqa-gabbi":{name:"Wamiqa Gabbi",category:"Creator Collabs",filters:["social"]}
+  "bhuvan-bam":{name:"Bhuvan Bam",photo:"assets/work/soon/bhuvan-bam.jpg?v=2",category:"Creator Collabs",filters:["social"]},
+  "wamiqa-gabbi":{name:"Wamiqa Gabbi",photo:"assets/campaigns/wamiqa-gabbi.jpg",category:"Creator Collabs",filters:["social"]}
+};
+/* Each brand's Instagram page, shown under "More on the feed" on its case study (Anas, Dec 31 2026: one page link per brand, no
+   links to single reels, so links:[] and link:"" in CASES are kept for reference but not shown). */
+const CASE_IG={
+  "house-of-govinda":"thehouseofgovinda",
+  "isl":"indiansuperleague",
+  "ceat-specialty":"ceatspecialtyindia",
+  "siciliana":"sicilianaindia",
+  "walters":"walters.ind",
+  "the-croffle-guys":"thecroffleguys",
+  "edit":"editing.everyday",
+  "elra":"elraworld",
+  "mood-banana":"getmoodbanana",
+  "nykaa":"mynykaa",
+  "bar-bank":"thebarbank",
+  "candid":"candid_in",
+  "pop-upi":"popclubofficial",
+  "paper-boat-zero":"paperboatzero",
+  "vinyl-pop-up":"thevinylpopup",
+  "olly-fest":"ollyfestindia",
+  "gong":"gong.india",
+  "scalpe-pro":"scalpecare",
+  "bar-stock-exchange":"thebarstockexchangeofficial",
+  "antimattr":"antimattr.in",
+  "comart":"the.comart.office",
+  "fossae":"fossae.official",
+  "la-shield":"lashieldofficial"
 };
 /* Up to 3 reels per brand (codes from js/reels-data.js). The first one is the brand card's cover. */
 const CASE_REELS={

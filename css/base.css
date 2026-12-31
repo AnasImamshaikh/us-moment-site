@@ -544,3 +544,42 @@ a.ws-handle{text-decoration:none;transition:color .25s}a.ws-handle:hover,a.ws-ha
 .pv-head button[aria-pressed=true]{background:#131a5e;color:#d7ff3d}body:has(#menu-overlay.open) .pv-head{display:none}
 @media (max-width:700px){.pv-head button{min-width:40px;min-height:40px}.pv-head button span{display:none}}
 .hero h1 small{font-size:.52em;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--paper-a70)}
+/* What we do, side-by-side layout: the photos fill exactly the height left beside the story, so the next section no longer cuts them
+   off. The block grows a little with the screen so they stay close to square or 4:5 */
+@media (min-width:1001px){.ws{--vh:clamp(600px,min(84vh,22vw + 370px),820px)}.ws-grid{grid-template-rows:minmax(0,1fr)}.ws-post{aspect-ratio:auto;height:100%;min-height:0}}
+/* Hamburger menu animation (Dec 31 2026). Open: the circle grows from the button with a thin blue edge (.menu-edge), words rise out of
+   a mask one by one, dividers draw across, the ✱ (.menu-star) spins in. Close: words drop, circle shrinks back. The word masks (.mk), --i, the edge
+   and the circle's centre (--mx, --my) come from the "Menu" block at the end of base.js. Moves come from .open only. */
+#menu-overlay,.menu-edge{--at:var(--mx,calc(100% - 3.5rem)) var(--my,3.2rem);clip-path:circle(0px at var(--at));visibility:hidden}
+.menu-edge{position:fixed;inset:0;z-index:899;background:var(--signal);pointer-events:none;transition:clip-path .5s cubic-bezier(.6,0,.3,1) .11s,visibility 0s .65s}
+#menu-overlay{transition:clip-path .5s cubic-bezier(.6,0,.3,1) .08s,visibility 0s .6s}
+.menu-edge:has(+ #menu-overlay.open){clip-path:circle(150% at var(--at));visibility:visible;transition:clip-path .8s cubic-bezier(.65,0,.2,1),visibility 0s}
+#menu-overlay.open{clip-path:circle(150% at var(--at));visibility:visible;transition:clip-path .8s cubic-bezier(.65,0,.2,1) .03s,visibility 0s}
+#menu-overlay a.menu-link{position:relative;border-top:0;transition:opacity .3s}
+#menu-overlay a.menu-link:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(19,26,94,.18);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+#menu-overlay a.menu-link:first-of-type:before{display:none}
+#menu-overlay.open a.menu-link:before{transform:none;transition:transform .9s cubic-bezier(.65,0,.2,1) calc(.28s + var(--i,0)*.06s)}
+.mk{display:inline-block;clip-path:inset(-.08em -.4em -.14em -.15em);transition:translate .45s var(--ease-out)}
+.mk i{display:inline-block;font-style:inherit;transform:translateY(130%) rotate(5deg);transform-origin:0 100%;transition:transform .26s cubic-bezier(.5,0,.9,.4)}
+#menu-overlay.open .mk i{transform:none;transition:transform .85s cubic-bezier(.16,1,.3,1) calc(.3s + var(--i,0)*.07s)}
+#menu-overlay a.menu-link.active:after{content:none}
+/* the ✱ sits beside the current page and hops to the option that gets clicked (moved by base.js) */
+.menu-star{position:absolute;left:0;top:0;width:1em;height:1em;margin:-.5em 0 0;font:400 calc(var(--mf)*.45)/1 var(--f-display);color:var(--signal);pointer-events:none;transition:translate .45s var(--ease-out)}
+.menu-star i{display:grid;place-items:center;width:100%;height:100%;font-style:normal;transform:scale(0) rotate(-200deg);transition:transform .22s}
+#menu-overlay.open .menu-star i{transform:none;transition:transform .9s cubic-bezier(.2,1.3,.4,1) .75s}
+#menu-overlay.picking .menu-star,#menu-overlay.picking .menu-star i{transition:none}
+#menu-overlay.picking a.menu-link{pointer-events:none}#menu-overlay.picking a.menu-link:not(.picked){opacity:.38}
+#menu-overlay a.picked .mk{translate:1.3rem 0}
+/* the words shrink a little on short windows, so all five options and the footer fit without scrolling */
+#menu-overlay{--mf:min(clamp(2.2rem,4vw + 1rem,5rem),max(1.5rem,calc((100vh - 13.5rem)/8.8)));scrollbar-width:none}#menu-overlay::-webkit-scrollbar{display:none}
+@supports (height:1dvh){#menu-overlay{--mf:min(clamp(2.2rem,4vw + 1rem,5rem),max(1.5rem,calc((100dvh - 13.5rem)/8.8)))}}
+#menu-overlay a.menu-link{font-size:var(--mf)}#menu-overlay .menu-foot{margin-top:clamp(1.2rem,5vh,3rem)}
+.menu-foot span{opacity:0;translate:0 12px;transition:opacity .2s,translate .2s}
+.open .menu-foot span{opacity:1;translate:0 0;transition:opacity .5s .72s,translate .6s var(--ease-out) .72s}.open .menu-foot span:nth-child(2){transition-delay:.79s}.open .menu-foot span:nth-child(3){transition-delay:.86s}
+.menu-close{opacity:0;transform:scale(.5) rotate(-180deg);transition:opacity .2s,transform .35s}
+.open .menu-close{opacity:1;transform:none;transition:opacity .3s .35s,transform .8s cubic-bezier(.2,1.2,.4,1) .35s,rotate .4s var(--ease-out)}
+@media (hover:hover){#menu-overlay.open:has(a.menu-link:hover) a.menu-link:not(:hover){opacity:.38}
+  a.menu-link:hover .mk,#menu-overlay:not(.picking):has(a.menu-link.active:hover) .menu-star{translate:1.3rem 0}.menu-close:hover{rotate:90deg}}
+@media (prefers-reduced-motion:reduce){#menu-overlay,.menu-edge,#menu-overlay *,#menu-overlay *:before,#menu-overlay *:after{transition-delay:0s!important}}
+/* After the first visit a page change shows no logo; it only fades in if the page takes more than about a second (.again, set in <head>) */
+html.again #preloader .mark{opacity:0;animation:usmShow .35s 1.1s forwards}

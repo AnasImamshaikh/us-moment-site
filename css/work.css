@@ -174,3 +174,6 @@
 .wk-work .wk-btn:not(.solid):hover{background:var(--paper);color:var(--ink)}
 .wk-work .rc{box-shadow:0 0 0 1px #f3f1e81a}
 .wk-work h2{color:var(--paper)}
+/* coming-soon card with a photo (photo:"..." in WORK_SOON) */
+.rc-photo .rc-top{opacity:1}.rc-photo .rc-name{white-space:normal}
+.rc-wait{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--flash)}

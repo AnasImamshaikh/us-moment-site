@@ -69,13 +69,13 @@
     var play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     function card(c,i){
       var r=c.soon?null:coverReel(c.slug),img=r?r.poster:(c.cover||null);
-      var media=img?'<img class="rc-img" src="'+img+'" alt="" loading="lazy" decoding="async">':poster(c,i,c.soon);
+      var media=c.photo?'<img class="rc-img" src="'+c.photo+'" alt="" loading="lazy" decoding="async">':img?'<img class="rc-img" src="'+img+'" alt="" loading="lazy" decoding="async">':poster(c,i,c.soon);
       var vid=r&&r.video?'<video data-src="'+r.video+'" muted playsinline loop preload="none"></video>':'';
       var tag=c.soon?"div":"a",attrs=c.soon?' aria-label="'+esc(c.name)+': case study coming soon"':' href="'+caseUrl(c)+'" aria-label="'+esc(c.name)+' case study"';
-      return'<'+tag+' class="rc'+(c.soon?' rc-soon':'')+'"'+attrs+' data-f="'+(c.filters||[]).join(" ")+'">'+
+      return'<'+tag+' class="rc'+(c.soon?' rc-soon'+(c.photo?' rc-photo':''):'')+'"'+attrs+' data-f="'+(c.filters||[]).join(" ")+'">'+
         '<span class="rc-media">'+media+vid+'<span class="rc-shade"></span>'+(vid?'<span class="rc-play">'+play+'</span>':'')+'</span>'+
         '<span class="rc-top"><span class="ig-ava">'+ava(c)+'</span><span class="rc-name">'+esc(c.name)+'</span></span>'+
-        '<span class="rc-foot"><span class="rc-cat">'+esc(c.category)+'</span>'+(c.soon?'':'<span class="rc-cta">View case ↗</span>')+'</span></'+tag+'>';
+        '<span class="rc-foot"><span class="rc-cat">'+esc(c.category)+'</span>'+(c.soon?(c.photo?'<span class="rc-wait">Case study coming soon</span>':''):'<span class="rc-cta">View case ↗</span>')+'</span></'+tag+'>';
     }
     grid.innerHTML=list.map(card).join("");
     var cards=[].slice.call(grid.children),filter="all",limit=0,showAll=false;

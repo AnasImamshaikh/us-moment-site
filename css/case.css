@@ -28,14 +28,9 @@
 .cs-box{display:flex;flex-direction:column;gap:.3rem;padding:.9rem 1rem;border:1.5px solid var(--ink-a10);border-radius:12px;background:#fff}
 .cs-box-v{font-family:var(--f-display);font-weight:600;font-size:var(--step-1);line-height:1.05;letter-spacing:-.01em}
 .cs-box-l{font-size:.78rem;color:var(--ink-a60);line-height:1.35}
-.cs-box-go{font-size:.74rem;font-weight:600;color:var(--signal);margin-top:auto}
-.cs-box.is-link{transition:border-color .25s var(--ease-out)}
-.cs-box.is-link:hover{border-color:var(--signal)}
 .cs-links{display:flex;flex-wrap:wrap;gap:.5rem}
 .cs-link{display:inline-flex;align-items:center;gap:.5rem;padding:.5em 1em;border-radius:var(--radius-full);border:1.5px solid var(--ink-a30);font-size:.8rem;font-weight:500;transition:background .25s,color .25s,border-color .25s}
-.cs-link-n{font-family:var(--f-mono);font-size:.7rem;color:var(--signal)}
 .cs-link:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.cs-link:hover .cs-link-n{color:var(--flash)}
 
 /* the work (right column, stays in view while the details scroll) */
 .cs-work{position:sticky;top:6rem}
@@ -51,9 +46,6 @@
 .cs-reels .cs-reel:not(.big){filter:brightness(.72) saturate(.85)}
 .cs-reels .cs-reel.big{transform:translate(-50%,-50%) scale(1.5);z-index:3;filter:none;transition:transform .6s cubic-bezier(.22,1,.36,1),filter .5s,z-index 0s}
 .cs-reels .cs-reel.big .cs-reel-media{box-shadow:0 40px 70px -30px #05082c}
-.cs-reel-ig{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .6rem .55rem;font-size:.62rem;font-weight:600;color:var(--flash);background:linear-gradient(0deg,#0b0f3dd9,transparent);opacity:0;transition:opacity .35s}
-.cs-reel.big .cs-reel-ig,.cs-reels.n1 .cs-reel-ig{opacity:1}
-.cs-reel-ig:hover{text-decoration:underline}
 .cs-reels .cs-reel:not(.big) .cs-reel-top{opacity:0}
 .cs-reels .cs-reel .cs-reel-top{transition:opacity .35s}
 .cs-reels .cs-reel.big .cs-reel-top{font-size:.5rem}
@@ -100,7 +92,7 @@
   .cs-reels.n2,.cs-reels.n3{margin:0 auto}
 }
 @media (max-width:480px){.cs-head h1{font-size:var(--step-2)}.cs-intro{font-size:var(--step-0)}.cs-reels.n2{max-width:none}}
-.cs-reel-ig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:480px){.cs-reel-ig{font-size:.5rem;padding:1.2rem .45rem .45rem}.cs-reels .cs-reel.big .cs-reel-top{font-size:.42rem}}
+@media (max-width:480px){.cs-reels .cs-reel.big .cs-reel-top{font-size:.42rem}}
 /* smaller text, bigger reels (client feedback) */
 .cs-head h1{font-size:clamp(1.7rem,1.2rem + 1.6vw,2.6rem)}
 .cs-intro{font-size:clamp(1rem,.95rem + .25vw,1.15rem)}
