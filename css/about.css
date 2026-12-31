@@ -286,3 +286,5 @@
 @keyframes mcRing{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.12)}45%{transform:rotate(11deg) scale(1.12)}70%{transform:rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.mc-fx,.mc-fx *{animation:none!important}.fx-wheel{left:6%;top:6%;bottom:auto;width:31%}}
 @media (max-width:360px){.mc .ab-bubble.ask{font-size:.62rem;padding:.45em .8em}}
+/* Phones keep :hover on the last thing tapped, which left the row frozen after an easter egg. Only .hold may pause it there */
+@media (hover:none){.ab-row:hover:not(.hold) .ab-row-in{animation-play-state:running}}
