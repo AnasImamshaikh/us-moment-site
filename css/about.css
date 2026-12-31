@@ -287,4 +287,17 @@
 @media (prefers-reduced-motion:reduce){.mc-fx,.mc-fx *{animation:none!important}.fx-wheel{left:6%;top:6%;bottom:auto;width:31%}}
 @media (max-width:360px){.mc .ab-bubble.ask{font-size:.62rem;padding:.45em .8em}}
 /* Phones keep :hover on the last thing tapped, which left the row frozen after an easter egg. Only .hold may pause it there */
-@media (hover:none){.ab-row:hover:not(.hold) .ab-row-in{animation-play-state:running}}
+@media (hover:none){.ab-row:hover:not(.hold):not(.swipe) .ab-row-in{animation-play-state:running}}
+/* Swipe the crew rows (about.js): the page keeps up and down, the row gets left and right. The end padding makes the loop seamless */
+.ab-row{touch-action:pan-y pinch-zoom}.ab-row.swipe .ab-row-in{animation-play-state:paused}
+.ab-row-in{padding-right:clamp(.8rem,.5rem + 1vw,1.4rem)}
+/* on touch screens only a tapped card (.sel) lights up, not whatever the finger last brushed */
+@media (hover:none){
+  .ab-row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .ab-crew .ab-rows:not(:has(.mc.sel)) .mc-img{filter:none}
+  .ab-rows .mc:hover:not(.sel){transform:none;z-index:auto}
+  .ab-crew .ab-rows .mc:hover:not(.sel) .mc-img{box-shadow:0 0 0 1px rgba(19,26,94,.08)}
+  .ab-rows .mc:hover:not(.sel) .mc-t b{background-size:0% 42%}
+  .ab-rows .mc:hover:not(.sel) .mc-say{opacity:0;transform:translateY(10px)}
+  .ab-rows .mc:hover:not(.sel) .mc-q{opacity:1}
+}
