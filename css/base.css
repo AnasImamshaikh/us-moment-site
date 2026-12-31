@@ -538,12 +538,6 @@ html.js-on:not(.intro-on) :is(.hero-sub,.hero-stats .stat){opacity:0}
 a.ws-handle{text-decoration:none;transition:color .25s}a.ws-handle:hover,a.ws-handle:focus-visible{color:var(--signal);text-decoration:underline;text-underline-offset:3px}
 /* clip, not hidden: "hidden" let phones scroll the section inside itself when focusing a field, which moved the cat onto the form */
 .contact{overflow:clip}
-/* Headline switcher (js/hero-headline.js) */
-.pv-head{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:#f3f1e8;color:#131a5e;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px -12px #0008}
-.pv-head small{font-size:inherit;opacity:.6;margin-right:4px}.pv-head button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;border-radius:999px;padding:.55em .9em;min-height:28px;background:transparent;color:inherit;cursor:pointer}
-.pv-head button[aria-pressed=true]{background:#131a5e;color:#d7ff3d}body:has(#menu-overlay.open) .pv-head{display:none}
-@media (max-width:700px){.pv-head button{min-width:40px;min-height:40px}.pv-head button span{display:none}}
-.hero h1 small{font-size:.52em;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--paper-a70)}
 /* What we do, side-by-side layout: the photos fill exactly the height left beside the story, so the next section no longer cuts them
    off. The block grows a little with the screen so they stay close to square or 4:5 */
 @media (min-width:1001px){.ws{--vh:clamp(600px,min(84vh,22vw + 370px),820px)}.ws-grid{grid-template-rows:minmax(0,1fr)}.ws-post{aspect-ratio:auto;height:100%;min-height:0}}
@@ -598,8 +592,7 @@ html{-webkit-tap-highlight-color:transparent}
   .hero h1{font-size:min((100vw - 2*var(--gutter))/6.2,6rem,15svh);line-height:.98;letter-spacing:-.03em;max-width:none}
   .hero-sub{order:1;margin-top:.6rem;margin-bottom:1.6rem}.hero-stats{order:2;margin-top:auto}.hero-ticker{order:3}
 }
-/* sized so each headline breaks into tidy rows: "Every great story" needs a little less on phones, tablets fit every line on one row */
-@media (max-width:599px){.hero h1[data-h="1"]{font-size:min((100vw - 2*var(--gutter))/8.2,6rem,15svh)}}
+/* tablets: sized so every line of the title fits on one row */
 @media (min-width:600px) and (max-width:1199px){.hero h1{font-size:min((100vw - 2*var(--gutter))/8.9,6rem,15svh)}}
 /* Desktop: the empty part of the title and text rows lay over the phone and swallowed drags and clicks */
 @media (min-width:1200px){.hero h1{align-self:flex-start}.hero-sub{pointer-events:none}.hero-sub>*{pointer-events:auto}}

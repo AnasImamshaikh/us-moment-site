@@ -395,14 +395,15 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231zb`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231zc`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
   loaded; Anas wants something better there later), so Home no longer loads three.js. `js/hero-reels.js` mounts itself.
-- ✅ **Headline switcher (Dec 31 2026, Anas wants to keep it, do not remove).** `js/hero-headline.js`: pill bottom-left or
-  `?headline=1|2|3|4` = Great story / Content help / Main character (default) / Unforgettable. The "villain arcs" line only
-  shows with 3. Still to settle: whether visitors should see the pill once the site is live.
+- ✅ **Home headline is final (Dec 31 2026): "Your brand's main character moment starts here."** The team liked it, so the
+  headline switcher is gone (`js/hero-headline.js`, the pill and `?headline=`). The three dropped options, for the record:
+  "Every great story starts somewhere. Here's your somewhere." / "We heard you needed content help (you're in the right
+  place)" / "We make brands unforgettable." `window.usmHeroLetters` in home.js stays: it runs once for the letter effect.
 - 🧪 **Home hero: particle phone (Nov 18 2026, founders picked preview 6, reversed).** `js/hero-phone.js` (index only,
   three@0.160.0 module via importmap). Phone sits in the right of the original hero (left 62%,
   right 2%, top 16%, bottom 10%; below 1200px it stacks above the headline). Phone is FORMED while the cursor is near
