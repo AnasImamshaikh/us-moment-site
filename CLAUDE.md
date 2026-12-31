@@ -386,7 +386,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   What we do = real logo + exact handle @usmoment.in on page and story. **Services:** new headline with the line under it
   ("One team..." removed), "Our many superpowers.", 4 service cards, new process copy. **About:** new intro line,
   "Mumbai, IN / Social-first" text removed and the spinning badge moved to the top-right corner, one-liners (`say` in
-  about.js; missing for Zainab, Jyoti, Edwin, Rushabh and anyone else not in the doc), Jyoti = Account Lead.
+  about.js; Suraj's was removed and the founders' Andheri West page is no longer named on Home, Anas wants no swearing on the site; missing for Zainab, Jyoti, Edwin, Rushabh and anyone else not in the doc), Jyoti = Account Lead.
   **Work:** `house-of-govinda` + `isl` added (posters from the PDF, no clips yet; ISL uses `kind:"youtube"` and a 16:9
   layout `.cs-vids`, two thumbnails load from i.ytimg.com), order in `WORK_TOP` = new work (HOG, ISL, Bhuvan Bam = the
   client's "bb", coming soon until Zainab sends the write-up + reels), complete brands, no-reel
@@ -395,7 +395,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231f`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231g`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
