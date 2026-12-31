@@ -292,7 +292,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   grid" toggle (grid is the default under reduced motion); CTA band kept. All copy is existing site copy except
   "How we got here." and the chapter labels. Data stays in `js/about.js` (`team`, `crew`); styles fully
   rewritten in `css/about.css`. **4 easter eggs** (toast counts "Secret n/4", hint line under the CTA):
-  double-click a founder = dad-joke mode as question then answer (~2.6s later): Fardeen "Mr Masti mode", next agency dad joke each time (DAD.Fardeen.qa); Melvin "Red Devils mode", 1st double-click = Man United form joke Q/A, 2nd = 5 club fun facts, then alternates (update the answer in DAD.Melvin.qa when United's form changes); click Jyoti =
+  double-click a founder = dad-joke mode as question then answer (~2.6s later): Fardeen "Mr Masti mode", next agency dad joke each time (DAD.Fardeen.qa); Melvin "Red Devils mode", 1st double-click = Man United form joke Q/A, 2nd = 5 club fun facts, then alternates (no league position or results in it, they go out of date); click Jyoti =
   coffee steam + crown + sarcastic lines; click Zaheen = thinking dots → HR thought bubble; Konami code
   (↑↑↓↓←→←→BA) or 7 taps on the spinning badge = ✱ confetti "You found us." card. Jokes/lines live in the
   `DAD` and `EGG` objects in about.js. The old process data array was dropped.
@@ -303,8 +303,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   leading "Co-founder."; crew is wall-only (grid toggle removed).
   **v3.2 (Nov 9 2026):** every headline word lights up on hover in its own colour (lime / pink / outline,
   springy lift + tilt; `.ab-wd` spans built in about.js, colour map `C`), "feed." stays pink; double-click
-  either founder for dad mode; Melvin's is "Red Devils mode" (see above; **update `DAD.Melvin.qa` when United's form changes**, written for
-  17th / no win in 5); stamp moved to chest height; crew header "22 people" replaced by "Some of us talk back.
+  either founder for dad mode; Melvin's is "Red Devils mode" (see above); stamp moved to chest height; crew header "22 people" replaced by "Some of us talk back.
   Click around." (hints at the Jyoti / Zaheen eggs).
 
 - ✅ **Mobile pass (Nov 10 2026).** Phone swipe rows (home What we do `.wwd-flow` + Featured campaigns
@@ -396,7 +395,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231r`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20261231t`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
@@ -516,3 +515,5 @@ before moving to Section 2 (Services / switchboard) and onward.
   end of base.js. Clicking an option makes the ✱ hop beside it, then the page opens (`HOP`, 440ms). Word size follows the window height so
   the menu never needs scrolling. **No page-to-page transitions:** three were tried and Anas turned them down, animation belongs on the menu screen
   only. The full loader plays once per session; later pages no longer flash the logo, it only shows if a page takes over a second.
+- ✅ **About easter eggs checked (Dec 31 2026).** All four work. Bubbles moved to the bottom of the card (faces and the crown stay visible),
+  the secrets toast sits above the party and wraps on phones, Melvin's joke no longer quotes the league table (it had gone out of date).

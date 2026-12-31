@@ -242,3 +242,15 @@
 @media (max-width:760px){.ab-hero-top .ab-badge{width:78px;margin:-1rem -.3rem -4.6rem}.ab-hero-top .ab-badge span{font-size:1.8rem}}
 .fx-name q{white-space:pre-line;max-width:none}
 @media (max-width:360px){.mc-say{font-size:.68rem;padding:1.6rem .6rem .55rem}.mc:has(.ab-bubble) .mc-say{opacity:0}}
+/* Easter egg bubbles sit at the bottom of the card with the tail pointing up, so nobody's face (or Jyoti's crown) is covered */
+.fx3d .ab-bubble{left:1rem;right:1rem;bottom:1rem;top:auto;z-index:6;max-width:22rem;transform-origin:24% 0}
+.fx3d:has(.ab-bubble) .fx-name{opacity:0}.fx-name{transition:opacity .25s}
+.mc .ab-bubble{left:8px;right:8px;top:auto;bottom:8px;transform-origin:24% 0}
+.fx3d .ab-bubble:after,.mc .ab-bubble:after{top:-7px;bottom:auto}
+.mc:has(.ab-bubble) .mc-say,.mc:has(.ab-bubble) .mc-q{opacity:0!important}
+.ab-bubble .dots{white-space:nowrap}
+.fx3d,.mc,.ab-badge{touch-action:manipulation}
+/* the last secret shows on top of the party, and long messages wrap on phones */
+.ab-toast{z-index:310;white-space:normal;width:max-content;max-width:calc(100vw - 2rem);box-sizing:border-box;text-align:center;line-height:1.5}
+@media (max-width:480px){.ab-toast{border-radius:20px}}
+@media (max-width:360px){.mc .ab-bubble{font-size:.66rem;padding:.55em .8em;line-height:1.3;border-radius:12px}.fx3d .ab-bubble{font-size:.84rem;padding:.7em 1em}.fx3d.dad .fx-stamp{top:47%}}

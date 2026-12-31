@@ -45,8 +45,8 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
       ["Why did the video editor break up with the timeline?","It kept cutting him off."],
       ["Why did the algorithm join a band?","It already had all the right hooks."]]},
     // double click 1: joke Q then A; double click 2: fun facts; then repeats.
-    // UPDATE the answer when United's form changes (written Nov 2026: 17th, no win in 5 league games)
-    Melvin:{stamp:"Red Devils mode",qa:[["Why is Melvin always so shaant?","He supports Man United. 17th in the league, no win in five, and he still says \u201cwe go again next week.\u201d Your deadline doesn\u2019t scare him."]],
+    // no league position or results in here, they go out of date
+    Melvin:{stamp:"Red Devils mode",qa:[["Why is Melvin always so shaant?","He supports Man United. Every single week he says \u201cwe go again next week.\u201d Your deadline doesn\u2019t scare him."]],
       facts:["Fun fact: United started life in 1878 as Newton Heath, a team of railway workers.","Fun fact: Sir Bobby Charlton nicknamed Old Trafford \u201cthe Theatre of Dreams.\u201d","Fun fact: In 1999 United won the Premier League, FA Cup and Champions League in one season. The treble.","Fun fact: Sir Alex Ferguson managed the club for 26 years and won 13 Premier League titles.","Fun fact: United have won 20 English league titles. Melvin can recite every one."]}
   };
   var fg=$("#abFounderGrid");
@@ -65,7 +65,7 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
         else{var q=d.qa[li++%d.qa.length];seq=[{t:"\u2753 "+q[0],at:0,q:1},{t:icon+q[1],at:QA}]}
         card._step=step+1;
         var lastT=seq[seq.length-1].t.length,total=seq[seq.length-1].at+(d.facts&&step%2===1?3400:Math.max(4000,lastT*55));
-        var bb=bubble(card,esc(seq[0].t)+(seq[0].q?' <span class="dots"><i></i><i></i><i></i></span>':""),"",total);bb.style.left="1rem";bb.style.right="1rem";bb.style.top="1rem";bb.style.zIndex="6";bb.style.maxWidth="22rem";
+        var bb=bubble(card,esc(seq[0].t)+(seq[0].q?' <span class="dots"><i></i><i></i><i></i></span>':""),"",total);
         seq.slice(1).forEach(function(x){card._ft.push(setTimeout(function(){if(!bb.isConnected)return;bb.style.animation="none";void bb.offsetWidth;bb.style.animation="";bb.innerHTML=esc(x.t)},x.at))});
         clearTimeout(card._dt);card._dt=setTimeout(function(){card.classList.remove("dad")},total);secret("dad","Dad-joke mode")}
       // double click/tap = dad mode (single click still flips, after a short wait)
@@ -73,7 +73,7 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
       card.addEventListener("click",function(){
         if(dbl&&d){
           if(pend){clearTimeout(pend);pend=null;dadMode();return}
-          pend=setTimeout(function(){pend=null;card.classList.toggle("flip")},280);return;
+          pend=setTimeout(function(){pend=null;card.classList.toggle("flip")},330);return;
         }
         card.classList.toggle("flip");
         var now=Date.now();clicks=clicks.filter(function(t){return now-t<1800});clicks.push(now);
@@ -109,9 +109,9 @@ const team=[{n:"Fardeen",say:"John Mayer runs in my veins.",r:"Co-Founder",portr
     m._i=(m._i||0);var line=e.lines[m._i++%e.lines.length];
     if(e.type==="coffee"){
       if(!m.querySelector(".steam")){var s=document.createElement("span");s.className="steam";s.innerHTML="<i></i><i></i><i></i>";m.appendChild(s);var cr=document.createElement("span");cr.className="crown";cr.textContent="👑";m.appendChild(cr);setTimeout(function(){s.remove();cr.remove()},4600)}
-      var b=bubble(m,"☕ "+esc(line),"",4200);b.style.left="8px";b.style.right="8px";b.style.top="8px";secret("jyoti","Diva #1");
+      bubble(m.querySelector(".mc-img"),"☕ "+esc(line),"",4200);secret("jyoti","Diva #1");
     }else{
-      var b2=bubble(m,'<span class="dots"><i></i><i></i><i></i></span>',"think",4600);b2.style.left="8px";b2.style.right="8px";b2.style.top="8px";
+      var b2=bubble(m.querySelector(".mc-img"),'<span class="dots"><i></i><i></i><i></i></span>',"think",4600);
       setTimeout(function(){if(b2.isConnected)b2.textContent="💭 "+line},900);secret("zaheen","The thinker");
     }
     var row2=m.closest(".ab-row");if(row2){row2.classList.add("hold");clearTimeout(row2._h);row2._h=setTimeout(function(){row2.classList.remove("hold")},4600)}
