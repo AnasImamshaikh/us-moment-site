@@ -1,23 +1,38 @@
-/* Hero previews (CLIENT DEMO ONLY, Dec 31 2026): preview-hero.html?h=1|2|3|4, built by js/hero-lab.js. Not linked from the site.
-   Jan 1 2027: Anas picked 2, the Reel wall, and it is on Home now (js/hero-wall.js + base.css). This page stays while Anas still wants to
-   compare the others; when Anas says so, delete this file, js/hero-lab.js and preview-hero.html. */
+/* Hero switcher (CLIENT DEMO ONLY, Jan 1 2027): styles for the "Hero 1 2 3 4" control on Home and for the renders that are not the Home hero.
+   Built by js/hero-lab.js; the choice sits on <html data-hero="1|2|3|4"> (snippet in the <head> of index.html). 2, the Reel wall, is the real
+   Home hero and lives in base.css. When the team has chosen: delete this file together with js/hero-lab.js (its header lists the rest). */
 
-/* switcher */
-.hl-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:480;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#f3f1e8;color:#131a5e;font:500 .7rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px -12px #000c}
+/* the control: under the menu on wide screens; below 1200px a small chip beside the logo that opens on a tap, so it covers nothing of the
+   hero at rest. Gone once the hero has scrolled away */
+.hl-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:480;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#f3f1e8;color:#131a5e;font:500 .7rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px -12px #000c;transition:opacity .3s}
+.hl-bar.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.hl-bar b{padding:0 .5em 0 1.1em;font-weight:500;opacity:.6}
 .hl-bar a{display:flex;align-items:center;gap:.55em;min-height:36px;min-width:36px;justify-content:center;padding:0 .95em;border-radius:999px;color:inherit;text-decoration:none}
+.hl-bar a:hover{background:#131a5e1a}
 .hl-bar a[aria-current]{background:#131a5e;color:#d7ff3d}
-.hl-bar a.back{opacity:.7}
 .hl-bar a span{display:none}
 .hl-bar a[aria-current] span{display:inline}
 @media (min-width:900px){.hl-bar a span{display:inline}}
-body:has(#menu-overlay.open) .hl-bar,html.hl-viewing .hl-bar{display:none}
-
-/* previews 2 to 4: the button sits beside the text, because the right side belongs to the reels */
-@media (min-width:1200px){
-  html:not([data-hl="1"]) .hero-sub{justify-content:flex-start;gap:2.2rem}
-  html[data-hl="2"] .hero-stats,html[data-hl="3"] .hero-stats{max-width:min(46rem,calc(50vw - var(--gutter)))}
+@media (min-width:1200px){.hl-bar{left:auto;right:var(--gutter);bottom:auto;top:4.9rem;transform:none}}
+@media (max-width:1199px){
+  .hl-bar{z-index:510;bottom:auto;top:4.9rem}
+  .hl-bar.min{left:var(--hl-x,50%);top:var(--hl-y,1.5rem);transform:none;padding:2px;box-shadow:0 6px 18px -10px #000c}
+  .hl-bar.min b{padding:0 .35em 0 .9em}
+  .hl-bar.min a:not([aria-current]),.hl-bar.min a span{display:none}
+  .hl-bar.min a{min-height:30px;min-width:30px;padding:0 .7em}
+  .hl-bar.min:after{content:"\25BE";padding:0 .75em 0 .45em;opacity:.6;pointer-events:none}
 }
-html:not([data-hl="1"]) :is(.hero-social-icons,.hero-orbit){display:none}
+@media (max-width:350px){.hl-bar b{display:none}}   /* the smallest phones: no room for the word beside the logo */
+body:has(#menu-overlay.open) .hl-bar,body:has(.hw-view) .hl-bar,html.hl-viewing .hl-bar{display:none}
+
+/* 1 Reels phone: the look Home had with the phone (base.css is set up for the Reel wall) */
+html[data-hero="1"] .hero-wall{display:none}
+@media (min-width:761px){html[data-hero="1"] .hero-social-icons{display:block}}
+@media (min-width:861px){html[data-hero="1"] .hero-orbit{display:block}}
+@media (min-width:1200px){
+  html[data-hero="1"] .hero-sub{justify-content:space-between;gap:2rem}
+  html[data-hero="1"] .hero-stats{max-width:min(62rem,calc(62vw - var(--gutter)))}
+}
 
 /* shared: reel cards */
 .hl-card,.hl-rc{position:relative;display:block;padding:0;border:0;overflow:hidden;background:#0a0f45;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -28,25 +43,10 @@ html:not([data-hl="1"]) :is(.hero-social-icons,.hero-orbit){display:none}
 .hl-tag b{display:block;font:600 .95rem/1.2 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
 .hl-card.live .hl-tag{opacity:1;transform:none}
 
-/* 2. Reel wall: three columns of reels drifting past, tilted in space */
-.hl-wall{position:absolute;z-index:1;top:0;bottom:0;left:54%;right:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
-.hl-wall-fade{position:absolute;inset:0;-webkit-mask:linear-gradient(180deg,transparent 5%,#000 24%,#000 78%,transparent 97%);mask:linear-gradient(180deg,transparent 5%,#000 24%,#000 78%,transparent 97%)}
-.hl-wall-in{--g:clamp(10px,1.1vw,18px);position:absolute;inset:-14% 3% -14% 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);align-items:start;transform:perspective(1500px) rotateY(-15deg) rotateX(7deg) rotateZ(5deg)}
-.hl-col{opacity:0}
-html.hl-go .hl-col{animation:hlRise 1.2s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.15s + var(--k)*.13s)}
-@keyframes hlRise{from{opacity:0;transform:translateY(160px)}to{opacity:1;transform:none}}
-.hl-col-in{display:flex;flex-direction:column;gap:var(--g);will-change:transform}
 .hl-card{width:100%;aspect-ratio:9/16;border-radius:clamp(10px,1.1vw,18px);cursor:pointer;box-shadow:0 0 0 1px #f3f1e81f,0 24px 40px -24px #000c;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s}
 .hl-card.live{box-shadow:0 0 0 2px var(--flash),0 30px 50px -24px #000}
 .hl-card:focus-visible{outline:3px solid var(--flash);outline-offset:3px}
 @media (hover:hover){.hl-card:hover{transform:scale(1.05)}}
-@media (max-width:1199px){
-  .hl-wall{position:relative;order:1;inset:auto;flex:1 0 auto;height:max(260px,42svh);margin:0 calc(var(--gutter)*-1);-webkit-mask:none;mask:none}
-  .hl-wall-fade{-webkit-mask:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)}
-  .hl-wall-in{--g:10px;inset:-12% 2%;transform:rotate(-5deg) scale(1.05)}
-  .hl-tag{font-size:.56rem;padding:2em .7em .6em}.hl-tag b{font-size:.74rem}
-}
-@media (min-width:700px) and (max-width:1199px){.hl-wall{height:max(300px,48svh)}}
 
 /* 3. Reel ring: the reels on a wheel you can spin */
 .hl-ring{--w:clamp(160px,min(15.5vw,28svh),320px);position:absolute;z-index:1;left:46%;right:-3%;top:12%;bottom:112px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;outline:none;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 30%);mask:linear-gradient(90deg,transparent 3%,#000 30%);opacity:0}
@@ -79,8 +79,8 @@ html.hl-go .hl-ring{animation:hlRingIn 1.3s cubic-bezier(.22,1,.36,1) .15s both}
 
 /* 4. Reels in the title: the headline fills the width and carries small playing reels */
 @media (min-width:1200px){
-  html[data-hl="4"] .hero h1{font-size:clamp(4.6rem,min(8.1vw,12.6svh),10.4rem);max-width:none}
-  html[data-hl="4"] .hero-stats{max-width:62rem}
+  html[data-hero="4"] .hero h1{font-size:clamp(4.6rem,min(8.1vw,12.6svh),10.4rem);max-width:none}
+  html[data-hero="4"] .hero-stats{max-width:62rem}
 }
 .hl-pill{position:relative;display:inline-block;width:1.62em;height:.74em;margin:0 .1em 0 .16em;vertical-align:-.03em;border:0;padding:0;border-radius:999px;overflow:hidden;background:#0a0f45;cursor:pointer;box-shadow:0 0 0 2px var(--flash);font-size:inherit;transform:scaleX(0);transform-origin:0 50%;-webkit-tap-highlight-color:transparent}
 .hl-pill.lead{margin:0 .18em 0 0}
@@ -97,18 +97,19 @@ html.hl-go .hl-pill{animation:hlPill .9s cubic-bezier(.22,1,.36,1) both;animatio
 /* covers that pop up along the cursor path, behind the words */
 .hl-trail{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
 .hl-trail img{position:absolute;left:0;top:0;width:clamp(110px,10vw,170px);aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px #f3f1e826,0 24px 40px -20px #000a;will-change:transform,opacity}
-html[data-hl="4"] #heroTrail{display:none}
+html[data-hero="4"] #heroTrail{display:none}
 .hl-strip{display:none}
 @media (max-width:1199px){
-  html[data-hl="4"] .hero h1{font-size:min((100vw - 2*var(--gutter))/6.6,6rem,15svh)}
+  html[data-hero="4"] .hero h1{font-size:min((100vw - 2*var(--gutter))/6.6,6rem,15svh)}
+  .hl-tag{font-size:.56rem;padding:2em .7em .6em}.hl-tag b{font-size:.74rem}
   .hl-strip{display:block;position:relative;order:1;margin:0 calc(var(--gutter)*-1);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
   .hl-strip-in{display:flex;gap:10px;width:max-content;will-change:transform}
   .hl-strip .hl-card{flex:none;width:clamp(104px,29vw,170px)}
 }
-@media (min-width:600px) and (max-width:1199px){html[data-hl="4"] .hero h1{font-size:min((100vw - 2*var(--gutter))/10.9,6rem,15svh)}}
+@media (min-width:600px) and (max-width:1199px){html[data-hero="4"] .hero h1{font-size:min((100vw - 2*var(--gutter))/10.9,6rem,15svh)}}
 @media (max-width:599px){.hl-pill:not(.lead){display:none}}
 
-/* full-screen player, shared by previews 2 to 4 */
+/* full-screen player of renders 3 and 4 (the wall has its own in base.css) */
 .hl-view{position:fixed;inset:0;z-index:900;display:grid;place-items:center;touch-action:none}
 .hl-view-bg{position:absolute;inset:0;background:#070b33eb;opacity:0;transition:opacity .35s}
 .hl-view.on .hl-view-bg{opacity:1}
@@ -129,14 +130,6 @@ html[data-hl="4"] #heroTrail{display:none}
 @media (max-width:700px){.hl-view-nav{top:auto;bottom:max(.9rem,env(safe-area-inset-bottom));margin:0}.hl-view-nav.prev{left:1rem}.hl-view-nav.next{right:1rem}.hl-view-card{height:min(78svh,800px)}}
 
 @media (prefers-reduced-motion:reduce){
-  html.hl-go .hl-col,html.hl-go .hl-ring,html.hl-go .hl-pill{animation:none;opacity:1;transform:none}
-  .hl-card,.hl-peek{transition:none}
-}
-
-/* preview 1 (Reels phone) keeps the look Home had with the phone: base.css is now set up for the Reel wall */
-@media (min-width:761px){html[data-hl="1"] .hero-social-icons{display:block}}
-@media (min-width:861px){html[data-hl="1"] .hero-orbit{display:block}}
-@media (min-width:1200px){
-  html[data-hl="1"] .hero-sub{justify-content:space-between;gap:2rem}
-  html[data-hl="1"] .hero-stats{max-width:min(62rem,calc(62vw - var(--gutter)))}
+  html.hl-go .hl-ring,html.hl-go .hl-pill{animation:none;opacity:1;transform:none}
+  .hl-card,.hl-peek,.hl-bar{transition:none}
 }

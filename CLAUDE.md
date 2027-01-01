@@ -395,7 +395,7 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20270101a`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20270101b`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
 - ✅ **Hero phone = Reels only (Dec 31 2026; replaced by the Reel wall on Jan 1 2027, see the end of this file).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
@@ -551,10 +551,8 @@ before moving to Section 2 (Services / switchboard) and onward.
   3 Reel ring (the 15 reels on a wheel: drag, swipe, arrows, moves on by itself), 4 Reels in the title (small playing reels set into the headline,
   covers that trail the cursor on desktop, a swipe row on phones). 2 to 4 share a full-screen player (tap a reel). Learnt while building: play ONE
   video at a time (two halve the frame rate), posters first, light clips from `assets/work-reels`. The copy goes stale when index.html changes.
-  **Jan 1 2027: Anas picked 2, the Reel wall, and it is on Home now (next note).** The preview page stays for the moment, because Anas still
-  wanted to look at the other renders; it keeps its own copy of the old hero markup, and `css/hero-lab.css` gives preview 1 the look Home had
-  with the phone. **When Anas says the comparing is over: delete preview-hero.html, css/hero-lab.css and js/hero-lab.js, and take
-  `preview-hero.html` out of the keep-list of the gh-pages build.**
+  **Jan 1 2027: Anas picked 2, the Reel wall, and it is on Home now (next note). The separate preview page is gone:** Anas asked for the
+  choice on the Home page itself, see "Hero switcher" below. `preview-hero.html` is only a redirect to `index.html?hero=n`, so old links still work.
 - ✅ **Home hero = Reel wall (Jan 1 2027, Anas picked it from the four previews; it replaced the Reels phone).** `js/hero-wall.js` fills the empty
   `.hero-wall` box in index.html (the box has its size in base.css from the first paint, keep it there); styles are "Home hero: Reel wall" at the end
   of base.css. Our top 15 reels (`REELS` at the top of the script) as columns of covers that drift: from 1200px up three tilted columns on the right
@@ -566,3 +564,12 @@ before moving to Section 2 (Services / switchboard) and onward.
   plays it. Covers load at low priority and no clip loads before the intro starts, so the loading screen is as fast as before (measured on slow 4G:
   about 6.6s, same as the old Home). **The Reels phone is parked, not deleted:** `js/hero-reels.js` is on disk but not loaded, and its `.hero-phone`
   box rules are still in base.css; to bring it back, swap the script tag in index.html and hide `.hero-wall`.
+- 🧪 **Hero switcher on Home (CLIENT DEMO ONLY, Jan 1 2027, Anas asked for it so the team can compare the renders on the real page).** A "Hero 1 2 3 4"
+  control: under the menu on the right from 1200px up; below that a small "Hero 2" chip beside the logo that opens on a tap and closes after 6s; it
+  disappears once the hero has scrolled away. Each option is a plain link to `?hero=n`; a snippet in the `<head>` of index.html puts the choice on
+  `<html data-hero>` and remembers it for the tab (sessionStorage `usm_hero`), so a new visit always starts on 2, the Reel wall. 1 Reels phone
+  (`js/hero-reels.js`, loaded on demand), 2 Reel wall (`js/hero-wall.js`, the real hero), 3 Reel ring and 4 Reels in the title (`js/hero-lab.js` +
+  `css/hero-lab.css`, which also hold the control; for 3 and 4 the script takes over the empty `.hero-wall` box). **When the team has chosen: build the
+  winner in properly (if it is not the wall), then delete `js/hero-lab.js`, `css/hero-lab.css`, `preview-hero.html`, the comment + stylesheet link +
+  snippet in the `<head>` of index.html, the `hero-lab.js` script tag, the first line of `js/hero-wall.js`, and `preview-hero.html` from the keep-list
+  of the gh-pages build. Remove it before the site goes live on usmoment.in in any case.**

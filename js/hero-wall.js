@@ -7,6 +7,7 @@
    Clips: assets/work-reels/<id>.mp4 + .jpg on the wall (480px, 6s, silent), assets/hero-reels/<id>.mp4 in the player (576px, 8s, with sound). */
 (function(){
   "use strict";
+  if((document.documentElement.getAttribute("data-hero")||"2")!=="2")return;   // CLIENT DEMO: another render is picked in the hero switcher (js/hero-lab.js). Delete this line with the switcher
   var hero=document.getElementById("top"),title=document.getElementById("heroTitle");if(!hero||!title)return;
   var box=hero.querySelector(".hero-wall");if(!box){box=document.createElement("div");box.className="hero-wall";hero.insertBefore(box,hero.querySelector(".hero-ticker"))}
   var root=document.documentElement,
