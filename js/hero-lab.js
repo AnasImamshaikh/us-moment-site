@@ -1,15 +1,17 @@
-/* Hero previews (CLIENT DEMO ONLY, Dec 31 2026). preview-hero.html?h=1|2|3|4, styles in css/hero-lab.css.
-   1 Reels phone: what Home has today (js/hero-reels.js, loaded from here).
-   2 Reel wall: three columns of reels drifting past; hover or wait and one plays, tap to open it full screen.
+/* Hero switcher (CLIENT DEMO ONLY, Jan 1 2027): the team picks the Home hero by trying the four renders on the Home page itself.
+   A small "Hero 1 2 3 4" control reloads Home with ?hero=n; the snippet in the <head> of index.html puts the choice on <html data-hero>
+   and remembers it for the tab. Default = 2, the Reel wall, which Anas picked.
+   1 Reels phone: js/hero-reels.js, loaded from here.
+   2 Reel wall: js/hero-wall.js (the real Home hero; this file only adds the control for it).
    3 Reel ring: the 15 reels on a wheel; drag, swipe, arrows or wait, the front one plays, tap it to open.
    4 Reels in the title: the headline fills the width with small playing reels set into it (plus a swipe row on phones).
-   Not linked from the site. Jan 1 2027: Anas picked 2 and it is on Home now (js/hero-wall.js). This page stays while Anas still wants to
-   compare the others; when Anas says so, delete this file, css/hero-lab.css and preview-hero.html. */
+   Styles: css/hero-lab.css. When the team has chosen: build the winner in properly, then delete this file, css/hero-lab.css,
+   preview-hero.html, the snippet + two tags in index.html and the first line of js/hero-wall.js. */
 (function(){
   "use strict";
   var hero=document.getElementById("top"),title=document.getElementById("heroTitle");if(!hero||!title)return;
   var root=document.documentElement,me=document.currentScript,VER=me&&me.src.indexOf("?")>-1?"?"+me.src.split("?")[1]:"",
-      H=+((location.search.match(/[?&]h=([1-4])/)||[])[1]||1),
+      H=+root.getAttribute("data-hero"),
       reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,
       fine=matchMedia("(hover:hover) and (pointer:fine)").matches,
       wide=matchMedia("(min-width:1200px)");
@@ -28,9 +30,23 @@
   function vid(){var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.disablePictureInPicture=true;return v}
   function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
 
-  root.setAttribute("data-hl",H);
-  var bar=el("nav","hl-bar",'<a class="back" href="index.html">← Site</a>'+[1,2,3,4].map(function(n){return'<a href="?h='+n+'"'+(n===H?' aria-current="page"':"")+">"+n+"<span>"+NAMES[n]+"</span></a>"}).join(""));
-  bar.setAttribute("aria-label","Hero previews");document.body.appendChild(bar);
+  if(!(H>=1&&H<=4))H=2;
+  // the control: plain links that reload Home with ?hero=n. It shows while the hero is on screen.
+  // Below 1200px it is a small chip beside the logo ("Hero 2"); a tap opens it, and it closes again after a few seconds
+  var bar=el("nav","hl-bar","<b>Hero</b>"+[1,2,3,4].map(function(n){return'<a href="?hero='+n+'" title="'+NAMES[n]+'"'+(n===H?' aria-current="page"':"")+">"+n+"<span>"+NAMES[n]+"</span></a>"}).join(""));
+  bar.setAttribute("aria-label","Hero options (preview)");document.body.appendChild(bar);
+  function barShow(){bar.classList.toggle("off",window.scrollY>hero.offsetHeight*.55)}
+  addEventListener("scroll",barShow,{passive:true});barShow();
+  var small=matchMedia("(max-width:1199px)"),logo=document.querySelector(".logo-fixed"),idle=0;
+  function barPlace(){
+    if(!small.matches){bar.classList.remove("min");return}
+    if(!bar.matches(":hover,:focus-within")||!idle)bar.classList.add("min");
+    if(logo){var r=logo.getBoundingClientRect();bar.style.setProperty("--hl-x",Math.round(r.right+10)+"px");bar.style.setProperty("--hl-y",Math.round(r.top+r.height/2-17)+"px")}
+  }
+  function barOpen(){bar.classList.remove("min");clearTimeout(idle);idle=setTimeout(function(){idle=0;barPlace()},6000)}
+  bar.addEventListener("click",function(e){if(bar.classList.contains("min")){e.preventDefault();barOpen()}});
+  barPlace();addEventListener("resize",barPlace);addEventListener("load",barPlace);
+  if(H===2)return;   // the Reel wall runs from js/hero-wall.js
   if(H===1){var s=document.createElement("script");s.src="js/hero-reels.js"+VER;document.body.appendChild(s);return}
 
   // the previews come in once the page intro starts
@@ -74,7 +90,7 @@
     setInterval(pick,every);setTimeout(pick,1600);return S;
   }
 
-  /* ---------- full-screen player (previews 2 to 4) ---------- */
+  /* ---------- full-screen player (renders 3 and 4) ---------- */
   var view=null,vI=0,vV=null,vFrom=null,
       SND={off:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></svg>',on:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'};
   function vSnd(){var b=view.querySelector(".hl-view-snd");b.innerHTML=vV.muted?SND.off:SND.on;b.setAttribute("aria-label",vV.muted?"Turn sound on":"Turn sound off")}
@@ -119,46 +135,7 @@
     if(window.gsap&&!reduced)gsap.to(c,{scale:.9,opacity:0,duration:.28,ease:"power2.in",onComplete:done});else done();
   }
 
-  var box=hero.querySelector(".hero-phone");if(!box){box=el("div");hero.insertBefore(box,title.nextSibling)}
-
-  /* ---------- 2. Reel wall ---------- */
-  function wall(){
-    box.className="hl-wall";box.innerHTML='<div class="hl-wall-fade"><div class="hl-wall-in"></div></div>';
-    var inn=box.querySelector(".hl-wall-in"),cols=[],hCard=null,hCol=null,over=false,cx=0,cy=0,S=spotlight(inn,box,3000),
-        mid=matchMedia("(min-width:700px) and (max-width:1199px)");
-    function size(){cols.forEach(function(c){var g=parseFloat(getComputedStyle(c.el).rowGap)||0;c.period=(c.el.scrollHeight+g)/2;if(c.pos<0)c.pos=c.period*c.phase})}
-    // 3 columns of 5 reels; tablets have room for 5 columns of 3, so the cards stay a sensible size
-    function build(){
-      var n=mid.matches?5:3;unlive(S.cur);unlive(hCard);S.cur=hCard=hCol=null;inn.innerHTML="";inn.style.gridTemplateColumns="repeat("+n+",1fr)";cols=[];
-      for(var c=0;c<n;c++){
-        var col=el("div","hl-col"),ci=el("div","hl-col-in");col.style.setProperty("--k",c);
-        for(var rep=0;rep<2;rep++)for(var i=c;i<N;i+=n)ci.appendChild(card(i,rep));
-        col.appendChild(ci);inn.appendChild(col);
-        cols.push({el:ci,dir:c%2?-1:1,speed:[24,30,20,28,22][c],phase:[0,.5,.25,.7,.4][c],pos:-1,rate:1,period:0});
-      }
-      size();
-    }
-    build();addEventListener("resize",size);addEventListener("load",size);if(mid.addEventListener)mid.addEventListener("change",build);
-    if(fine){
-      box.addEventListener("pointerenter",function(){over=true});
-      S.off=function(){return!!hCard};
-      box.addEventListener("pointerleave",function(){over=false;hCol=null;unlive(hCard);hCard=null});
-      box.addEventListener("pointerover",function(e){var c=e.target.closest(".hl-card");if(c===hCard)return;unlive(hCard);hCard=c;hCol=null;
-        if(c){if(S.cur&&S.cur!==c)unlive(S.cur);S.cur=null;cols.forEach(function(k){if(k.el.contains(c))hCol=k});live(c)}});
-    }
-    box.addEventListener("click",function(e){var c=e.target.closest(".hl-card");if(c)openReel(+c.dataset.i,c)});
-    loops.push(function(dt){
-      if(!box.offsetParent)return;
-      cols.forEach(function(c){
-        var want=reduced?0:(c===hCol?0:over?.3:1)+boost;c.rate+=(want-c.rate)*Math.min(1,dt*5);
-        c.pos=(c.pos+c.dir*c.speed*c.rate*dt)%c.period;if(c.pos<0)c.pos+=c.period;
-        c.el.style.transform="translate3d(0,"+(-c.pos).toFixed(2)+"px,0)";
-      });
-      if(fine&&wide.matches&&!reduced){cx+=(mx-cx)*.05;cy+=(my-cy)*.05;   // the wall leans a little toward the cursor
-        inn.style.transform="perspective(1500px) rotateY("+(-15+cx*5).toFixed(2)+"deg) rotateX("+(7-cy*4).toFixed(2)+"deg) rotateZ(5deg)"}
-      else if(inn.style.transform)inn.style.transform="";
-    });
-  }
+  var box=hero.querySelector(".hero-wall")||hero.querySelector(".hero-phone");if(!box){box=el("div");hero.insertBefore(box,hero.querySelector(".hero-ticker"))}   // the wall's empty box becomes this render's box
 
   /* ---------- 3. Reel ring ---------- */
   function ring(){
@@ -293,5 +270,5 @@
     });
   }
 
-  [0,0,wall,ring,inTitle][H]();
+  (H===3?ring:inTitle)();
 })();
