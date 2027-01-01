@@ -1,5 +1,6 @@
-/* Hero previews (CLIENT DEMO ONLY, Dec 31 2026): preview-hero.html?h=1|2|3|4, built by js/hero-lab.js.
-   Not linked from the site. Once one is picked: build it into index.html, then delete this file, js/hero-lab.js and preview-hero.html. */
+/* Hero previews (CLIENT DEMO ONLY, Dec 31 2026): preview-hero.html?h=1|2|3|4, built by js/hero-lab.js. Not linked from the site.
+   Jan 1 2027: Anas picked 2, the Reel wall, and it is on Home now (js/hero-wall.js + base.css). This page stays while Anas still wants to
+   compare the others; when Anas says so, delete this file, js/hero-lab.js and preview-hero.html. */
 
 /* switcher */
 .hl-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:480;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#f3f1e8;color:#131a5e;font:500 .7rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px -12px #000c}
@@ -130,4 +131,12 @@ html[data-hl="4"] #heroTrail{display:none}
 @media (prefers-reduced-motion:reduce){
   html.hl-go .hl-col,html.hl-go .hl-ring,html.hl-go .hl-pill{animation:none;opacity:1;transform:none}
   .hl-card,.hl-peek{transition:none}
+}
+
+/* preview 1 (Reels phone) keeps the look Home had with the phone: base.css is now set up for the Reel wall */
+@media (min-width:761px){html[data-hl="1"] .hero-social-icons{display:block}}
+@media (min-width:861px){html[data-hl="1"] .hero-orbit{display:block}}
+@media (min-width:1200px){
+  html[data-hl="1"] .hero-sub{justify-content:space-between;gap:2rem}
+  html[data-hl="1"] .hero-stats{max-width:min(62rem,calc(62vw - var(--gutter)))}
 }

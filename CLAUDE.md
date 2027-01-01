@@ -395,10 +395,10 @@ Tokens live in `css/base.css` `:root`. Always reuse these instead of hard-coding
   before the phone from 1200px; on phones the cat has its own lane above Send (`.has-mo`) and talks sideways, and
   `.contact` is `overflow:clip` (with `hidden`, focusing a field scrolled the section and pushed the cat onto the form).
 - ⚠️ **After any css/js change, bump `?v=`** on the css/js links in all six HTML pages (find and replace the old value,
-  now `20261231zc`). Browsers and `_headers` keep those files for days, so without it people see the old version.
+  now `20270101a`). Browsers and `_headers` keep those files for days, so without it people see the old version.
 - ✅ **What we do profile picture (Dec 31 2026):** same as instagram.com/usmoment.in, drawn in CSS (`.ws-av`, `.ws-ava`);
   the handle links to that page.
-- ✅ **Hero phone = Reels only (Dec 31 2026).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
+- ✅ **Hero phone = Reels only (Dec 31 2026; replaced by the Reel wall on Jan 1 2027, see the end of this file).** Dust, Tiles and Dissolve are off the site (`js/hero-phone.js` is kept but not
   loaded; Anas wants something better there later), so Home no longer loads three.js. `js/hero-reels.js` mounts itself.
 - ✅ **Home headline is final (Dec 31 2026): "Your brand's main character moment starts here."** The team liked it, so the
   headline switcher is gone (`js/hero-headline.js`, the pill and `?headline=`). The three dropped options, for the record:
@@ -528,10 +528,11 @@ before moving to Section 2 (Services / switchboard) and onward.
   about.css. Adding another one: add it to `EGG` with an `id` and `label`, raise `TOTAL`, and update the "10 secrets" line in about.html.
 - ✅ **Crew rows can be swiped (Dec 31 2026, Anas).** Touch screens only: a swipe moves the row's CSS animation in time (about.js, after
   `eggs(rows)`), glides to a stop, waits 2.5s, then the slow drift carries on. Taps still open the easter eggs, up and down still scrolls the page.
-- ✅ **Phone heroes (Dec 31 2026, Anas).** Home: the empty `.hero-phone` box sits in index.html and its size rules in base.css, so the headline no
+- ✅ **Phone heroes (Dec 31 2026, Anas; the empty box on Home is now `.hero-wall`, see the Reel wall note).** Home: the empty `.hero-phone` box sits in index.html and its size rules in base.css, so the headline no
   longer jumps when `js/hero-reels.js` adds the phone; keep it there. About (760px and below): no "Scroll" label, no full-screen height, the
   founders peek in on the first screen. The round badge text is spaced to fit its circle (it used to run "MUMBAIUS MOMENT" together).
-- ✅ **Home hero below 1200px: no phone graphic (Dec 31 2026, Anas; first tried with the phone under the button, then removed).** Big title, text,
+- ✅ **Home hero below 1200px: no phone graphic (Dec 31 2026, Anas; first tried with the phone under the button, then removed; since Jan 1 2027
+  a band of reels sits under the button, see the Reel wall note).** Big title, text,
   button, then numbers and logos at the bottom of the first screen (rules at the end of base.css). `js/hero-reels.js` only starts from 1200px up,
   so phones don't load its videos. Phones (760px and below) have no floating icons or circles. Desktop unchanged, except that the title and text
   rows no longer cover the phone, so dragging and clicking work on all of it. On touch screens that wide, reels change with a sideways swipe so
@@ -550,4 +551,18 @@ before moving to Section 2 (Services / switchboard) and onward.
   3 Reel ring (the 15 reels on a wheel: drag, swipe, arrows, moves on by itself), 4 Reels in the title (small playing reels set into the headline,
   covers that trail the cursor on desktop, a swipe row on phones). 2 to 4 share a full-screen player (tap a reel). Learnt while building: play ONE
   video at a time (two halve the frame rate), posters first, light clips from `assets/work-reels`. The copy goes stale when index.html changes.
-  **Once Anas picks one: build it into index.html, then delete preview-hero.html, css/hero-lab.css and js/hero-lab.js.**
+  **Jan 1 2027: Anas picked 2, the Reel wall, and it is on Home now (next note).** The preview page stays for the moment, because Anas still
+  wanted to look at the other renders; it keeps its own copy of the old hero markup, and `css/hero-lab.css` gives preview 1 the look Home had
+  with the phone. **When Anas says the comparing is over: delete preview-hero.html, css/hero-lab.css and js/hero-lab.js, and take
+  `preview-hero.html` out of the keep-list of the gh-pages build.**
+- ✅ **Home hero = Reel wall (Jan 1 2027, Anas picked it from the four previews; it replaced the Reels phone).** `js/hero-wall.js` fills the empty
+  `.hero-wall` box in index.html (the box has its size in base.css from the first paint, keep it there); styles are "Home hero: Reel wall" at the end
+  of base.css. Our top 15 reels (`REELS` at the top of the script) as columns of covers that drift: from 1200px up three tilted columns on the right
+  of the headline, button beside the text, no floating icons or circles (hidden in CSS, markup still there because base.js and home.js animate the
+  circles); below 1200px a band of reels under the button (3 columns on phones, 5 on tablets, up to 7 when the band is wide and low, worked out in
+  `plan()` so a whole reel always fits), and the numbers and logos come after it, below the first screen. One reel plays at a time: the one under
+  the mouse, otherwise one picked every 3s (none under reduced motion, data saver or a 2g/3g connection). Click or tap = full-screen player (sound
+  button for the 10 reels with sound, previous / next, arrow keys, swipe, Esc). Keyboard: the wall is one tab stop, left / right pick a reel, Enter
+  plays it. Covers load at low priority and no clip loads before the intro starts, so the loading screen is as fast as before (measured on slow 4G:
+  about 6.6s, same as the old Home). **The Reels phone is parked, not deleted:** `js/hero-reels.js` is on disk but not loaded, and its `.hero-phone`
+  box rules are still in base.css; to bring it back, swap the script tag in index.html and hide `.hero-wall`.
