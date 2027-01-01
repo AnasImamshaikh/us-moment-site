@@ -3,7 +3,8 @@
    2 Reel wall: three columns of reels drifting past; hover or wait and one plays, tap to open it full screen.
    3 Reel ring: the 15 reels on a wheel; drag, swipe, arrows or wait, the front one plays, tap it to open.
    4 Reels in the title: the headline fills the width with small playing reels set into it (plus a swipe row on phones).
-   Not linked from the site. Once one is picked: build it into index.html, then delete this file, the css and preview-hero.html. */
+   Not linked from the site. Jan 1 2027: Anas picked 2 and it is on Home now (js/hero-wall.js). This page stays while Anas still wants to
+   compare the others; when Anas says so, delete this file, css/hero-lab.css and preview-hero.html. */
 (function(){
   "use strict";
   var hero=document.getElementById("top"),title=document.getElementById("heroTitle");if(!hero||!title)return;
